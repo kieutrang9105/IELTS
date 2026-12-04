@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Writing Task 2 — Luyện Collocations &amp; Template</title>
+  <!-- Google Font: Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+    }
+    /* 3D Flashcard Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    /* Hide scrollbar for horizontal nav */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-0">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-4">
+        <!-- Brand & Title -->
+        <div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1">
+            <span class="px-2 py-0.5 bg-indigo-500/20 border border-indigo-400/30 rounded-full">Band 7.5–8.5</span>
+            <span>Đa bài học &amp; Tự quản lý dữ liệu</span>
+          </div>
+          <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-white">
+            IELTS Writing Task 2 — Luyện Collocations &amp; Template
+          </h1>
+        </div>
+
+        <!-- Lesson Selector & Quick Stats -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2">
+            <label for="lesson-selector" class="text-xs font-bold text-slate-400 whitespace-nowrap">Chọn bài học:</label>
+            <select id="lesson-selector" onchange="onLessonChange(this.value)" class="bg-slate-800 text-white text-sm font-bold focus:outline-none cursor-pointer max-w-[240px] sm:max-w-[270px] truncate"></select>
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-center gap-3 bg-indigo-600/20 border border-indigo-400/30 rounded-xl px-3.5 py-2">
+            <div class="text-xs font-semibold text-indigo-200">
+              Tổng từ: <span id="header-total-vocab" class="text-white font-extrabold text-sm">0</span>
+            </div>
+            <span class="text-slate-600">|</span>
+            <div class="text-xs font-semibold text-emerald-300">
+              Đã thuộc: <span id="header-mastered-vocab" class="text-emerald-400 font-extrabold text-sm">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Navigation Tabs -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" aria-label="Tabs">
+        <button onclick="switchTab('tab1')" id="btn-tab1" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm font-bold rounded-t-xl transition-all border-b-2">
+          1. Kho từ &amp; Flashcards
+        </button>
+        <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm font-bold rounded-t-xl transition-all border-b-2">
+          2. BT 1: Sửa lỗi
+        </button>
+        <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm font-bold rounded-t-xl transition-all border-b-2">
+          3. BT 2: Nâng cấp câu
+        </button>
+        <button onclick="switchTab('tab4')" id="btn-tab4" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm font-bold rounded-t-xl transition-all border-b-2">
+          4. BT 3: Điền khuyết
+        </button>
+        <button onclick="switchTab('tab5')" id="btn-tab5" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm font-bold rounded-t-xl transition-all border-b-2">
+          5. BT 4: Viết với Template
+        </button>
+        <button onclick="switchTab('tab6')" id="btn-tab6" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm font-bold rounded-t-xl transition-all border-b-2 flex items-center gap-1.5">
+          <span>⚙️</span> Quản lý / Thêm nội dung
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Lesson Prompt Banner (when a specific lesson has a prompt) -->
+  <div id="lesson-prompt-banner" class="bg-indigo-50 border-b border-indigo-100 hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-start gap-2 text-xs sm:text-sm text-indigo-950">
+      <span class="font-extrabold text-indigo-700 shrink-0">Đề bài:</span>
+      <p id="lesson-prompt-text" class="font-semibold italic"></p>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: KHO TỪ & FLASHCARDS ==================== -->
+    <section id="tab1" class="tab-panel space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+        <div class="inline-flex flex-wrap bg-slate-100 p-1 rounded-xl self-start gap-1">
+          <button onclick="setVocabMode('flashcard')" id="mode-flashcard" class="px-3.5 py-2 rounded-lg text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm">
+            Flashcards 3D
+          </button>
+          <button onclick="setVocabMode('quiz')" id="mode-quiz" class="px-3.5 py-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+            ✍️ Kiểm tra Việt → Anh
+          </button>
+          <button onclick="setVocabMode('table')" id="mode-table" class="px-3.5 py-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+            Bảng tra cứu (<span id="table-count-badge">0</span>)
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 text-sm">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Đã thuộc: <span id="stat-mastered">0</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 font-bold border border-amber-200">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            Cần ôn lại: <span id="stat-review">0</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Flashcard View -->
+      <div id="view-flashcard" class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="fc-topic-filter" onchange="setFlashcardTopic(this.value)" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white border border-slate-300 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-2xs">
+              <option value="">🏷️ Chủ đề: Tất cả (10 topics)</option>
+            </select>
+            <button onclick="setFlashcardFilter('all')" id="fc-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white transition">Tất cả thẻ</button>
+            <button onclick="setFlashcardFilter('unmastered')" id="fc-filter-unmastered" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition">Chỉ ôn thẻ chưa thuộc</button>
+            <span class="text-slate-300 hidden sm:inline">|</span>
+            <div class="inline-flex items-center bg-white border border-slate-200 p-0.5 rounded-lg shadow-2xs">
+              <button onclick="setFlashcardLang('en')" id="fc-lang-en" class="px-2.5 py-1 rounded-md text-xs font-extrabold bg-indigo-600 text-white transition" title="Mặt trước hiển thị tiếng Anh">🇬🇧 Anh → Việt</button>
+              <button onclick="setFlashcardLang('vi')" id="fc-lang-vi" class="px-2.5 py-1 rounded-md text-xs font-extrabold text-slate-600 hover:text-slate-900 transition" title="Mặt trước hiển thị nghĩa tiếng Việt (Active Recall)">🇻🇳 Việt → Anh</button>
+            </div>
+          </div>
+          <div class="text-sm font-bold text-slate-500">
+            Thẻ <span id="fc-counter" class="text-slate-900">0 / 0</span>
+          </div>
+        </div>
+
+        <div id="fc-empty-state" class="hidden bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-3">
+          <p class="text-slate-500 font-bold text-base">Chưa có collocation nào trong mục này.</p>
+          <button onclick="switchTab('tab6')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 transition">
+            + Thêm từ vựng mới ngay
+          </button>
+        </div>
+
+        <div id="fc-stage" class="space-y-5">
+          <!-- 3D Flip Card -->
+          <div class="perspective-1000 max-w-2xl mx-auto">
+            <div id="flashcard-inner" onclick="flipCard()" class="relative w-full min-h-[300px] sm:min-h-[330px] cursor-pointer transition-transform duration-500 transform-style-3d">
+              <!-- Front -->
+              <div class="absolute inset-0 backface-hidden bg-white rounded-3xl shadow-md border-2 border-slate-200 p-6 sm:p-9 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="fc-front-badge" class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">🇬🇧 Collocation / Cấu trúc</span>
+                  <span id="fc-status-badge" class="text-xs font-bold px-2.5 py-1 rounded-full hidden"></span>
+                </div>
+                <div class="my-auto text-center py-4 space-y-4">
+                  <p id="fc-front-text" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug"></p>
+                  <div id="fc-front-topics" class="flex flex-wrap justify-center gap-1.5"></div>
+                </div>
+                <div class="text-center text-xs font-semibold text-slate-400">
+                  Nhấn vào thẻ (hoặc phím <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600">Space</kbd>) để lật ↻
+                </div>
+              </div>
+
+              <!-- Back -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-900 text-white rounded-3xl shadow-md border-2 border-indigo-500/40 p-6 sm:p-9 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span id="fc-back-badge" class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 bg-emerald-500/20 px-3 py-1 rounded-full">🇻🇳 Nghĩa &amp; Ví dụ</span>
+                  <span class="text-xs text-slate-400 font-semibold">Nhấn để lật lại ↻</span>
+                </div>
+                <div class="my-auto space-y-4 py-2">
+                  <div>
+                    <p id="fc-back-primary-label" class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Nghĩa tiếng Việt</p>
+                    <p id="fc-back-meaning" class="text-lg sm:text-xl font-bold text-white leading-relaxed"></p>
+                  </div>
+                  <div class="pt-3 border-t border-slate-700/80">
+                    <p class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Câu ví dụ mẫu</p>
+                    <p id="fc-back-example" class="text-sm sm:text-base text-indigo-200 italic leading-relaxed"></p>
+                  </div>
+                </div>
+                <div class="text-xs text-slate-400 font-semibold truncate" id="fc-back-eng-ref"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flashcard Controls -->
+          <div class="max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+              <button onclick="prevCard()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-100 transition shadow-sm" title="Phím mũi tên trái">
+                ← Trước
+              </button>
+              <button onclick="shuffleCards()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-100 transition shadow-sm">
+                🔀 Trộn thẻ
+              </button>
+              <button onclick="nextCard()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-100 transition shadow-sm" title="Phím mũi tên phải">
+                Tiếp →
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+              <button onclick="markCard('review')" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-800 font-bold text-sm hover:bg-amber-100 transition">
+                Cần ôn lại ↺
+              </button>
+              <button onclick="markCard('mastered')" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition shadow-sm">
+                Đã thuộc ✓
+              </button>
+            </div>
+          </div>
+          <p class="text-center text-xs text-slate-400 font-semibold">Phím tắt: <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded">Space</kbd> lật thẻ • <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded">←</kbd> / <kbd class="px-1.5 py-0.5 bg-white border border-slate-200 rounded">→</kbd> chuyển thẻ</p>
+        </div>
+      </div>
+
+      <!-- Vietnamese -> English Recall Quiz View -->
+      <div id="view-quiz" class="hidden space-y-5">
+        <!-- Quiz Config Bar -->
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">✍️ Kiểm tra dịch Việt → Cụm tiếng Anh (Active Recall)</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Nhìn nghĩa tiếng Việt, gõ lại collocation tiếng Anh chuẩn xác. Bạn có thể tùy chỉnh số lượng câu hỏi.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
+                <label for="vq-count" class="text-xs font-bold text-slate-600">Số câu:</label>
+                <input type="number" id="vq-count" min="1" max="200" value="10" class="w-16 px-2 py-1 rounded-lg border border-slate-300 bg-white text-sm font-extrabold text-slate-900 text-center focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <div class="flex items-center gap-1 ml-1">
+                  <button type="button" onclick="setVqPreset(5)" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-indigo-50 text-xs font-bold text-slate-600">5</button>
+                  <button type="button" onclick="setVqPreset(10)" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-indigo-50 text-xs font-bold text-slate-600">10</button>
+                  <button type="button" onclick="setVqPreset(15)" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-indigo-50 text-xs font-bold text-slate-600">15</button>
+                  <button type="button" onclick="setVqPreset('all')" class="px-2 py-0.5 rounded bg-white border border-slate-200 hover:bg-indigo-50 text-xs font-bold text-indigo-700">Tất cả</button>
+                </div>
+              </div>
+
+              <select id="vq-topic-filter" onchange="startVocabQuiz()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">Chủ đề: Tất cả (10 topics)</option>
+              </select>
+
+              <select id="vq-source-filter" onchange="startVocabQuiz()" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="all">Nguồn: Tất cả từ trong bài</option>
+                <option value="unmastered">Chỉ từ chưa thuộc</option>
+              </select>
+
+              <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer select-none">
+                <input type="checkbox" id="vq-show-hint" onchange="toggleVqHints()" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                <span>Hiện gợi ý chữ cái đầu</span>
+              </label>
+
+              <button type="button" onclick="startVocabQuiz()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                🎲 Tạo đề mới
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Questions Container -->
+        <div id="vq-stage" class="space-y-4"></div>
+      </div>
+
+      <!-- Lookup Table View -->
+      <div id="view-table" class="hidden space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input type="text" id="table-search" oninput="renderVocabTable()" placeholder="Tìm kiếm collocation, nghĩa, ví dụ..." class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <select id="table-topic-filter" onchange="renderVocabTable()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="">Tất cả chủ đề IELTS</option>
+          </select>
+          <select id="table-mastery-filter" onchange="renderVocabTable()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="">Tất cả trạng thái</option>
+            <option value="mastered">Đã thuộc ✓</option>
+            <option value="review">Cần ôn lại ↺</option>
+            <option value="new">Chưa học</option>
+          </select>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-3 font-bold w-10 text-center">#</th>
+                  <th class="py-3.5 px-4 font-bold">Collocation / Ví dụ</th>
+                  <th class="py-3.5 px-4 font-bold">Nghĩa tiếng Việt</th>
+                  <th class="py-3.5 px-4 font-bold">Chủ đề</th>
+                  <th class="py-3.5 px-3 font-bold text-center w-28">Trạng thái</th>
+                  <th class="py-3.5 px-3 font-bold text-center w-24">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="vocab-table-body" class="divide-y divide-slate-200 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BT 1 - SỬA LỖI ==================== -->
+    <section id="tab2" class="tab-panel hidden space-y-6">
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">BT 1: Phát hiện &amp; Sửa lỗi Collocations / Giới từ</h2>
+          <p class="text-sm text-slate-600 mt-1">Gõ lại cụm từ học thuật chuẩn để thay thế cho phần được đánh dấu màu đỏ trong mỗi câu.</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span id="ex1-score" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 font-extrabold text-sm border border-indigo-200">Đúng: 0/0</span>
+          <button onclick="resetEx1()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">Làm lại</button>
+        </div>
+      </div>
+      <div id="ex1-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: BT 2 - NÂNG CẤP CÂU ==================== -->
+    <section id="tab3" class="tab-panel hidden space-y-6">
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">BT 2: Nâng cấp câu Band 5.5 lên Band 8.0+ (Lexical Upgrade)</h2>
+          <p class="text-sm text-slate-600 mt-1">Viết lại câu học thuật hơn bằng cách thay thế phần gạch chân bằng các Collocations đã học. Hệ thống tự động nhận diện từ khóa khi bạn gõ.</p>
+        </div>
+        <div class="shrink-0">
+          <span id="ex2-score" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 font-extrabold text-sm border border-emerald-200">Hoàn thành: 0/0</span>
+        </div>
+      </div>
+      <div id="ex2-container" class="space-y-5"></div>
+    </section>
+
+    <!-- ==================== TAB 4: BT 3 - ĐIỀN KHUYẾT / AUTO QUIZ ==================== -->
+    <section id="tab4" class="tab-panel hidden space-y-6">
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 id="ex3-title" class="text-lg font-extrabold text-slate-900">BT 3: Điền khuyết đoạn văn (Active Recall)</h2>
+          <p id="ex3-subtitle" class="text-sm text-slate-600 mt-1">Điền chính xác 1–2 từ vào chỗ trống dựa trên gợi ý chữ cái đầu (không có Word Bank).</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="ex3-score" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 font-extrabold text-sm border border-indigo-200">Điểm: 0/0</span>
+        </div>
+      </div>
+      <div id="ex3-container"></div>
+    </section>
+
+    <!-- ==================== TAB 5: BT 4 - VIẾT VỚI TEMPLATE ==================== -->
+    <section id="tab5" class="tab-panel hidden space-y-6">
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">BT 4: Viết câu kết hợp Khung Template &amp; Collocations</h2>
+          <p class="text-sm text-slate-600 mt-1">Dịch và viết câu học thuật hoàn chỉnh. Các thẻ yêu cầu sẽ tự động bật xanh khi bạn gõ đúng cụm từ vào ô viết.</p>
+        </div>
+        <div class="shrink-0">
+          <span id="ex4-score" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 font-extrabold text-sm border border-emerald-200">Hoàn thành: 0/0</span>
+        </div>
+      </div>
+      <div id="ex4-container" class="space-y-5"></div>
+    </section>
+
+    <!-- ==================== TAB 6: QUẢN LÝ / THÊM NỘI DUNG ==================== -->
+    <section id="tab6" class="tab-panel hidden space-y-6">
+
+      <!-- 1. Quản lý Bài học -->
+      <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">1. Quản lý Bài học (Lessons)</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Tạo thêm Bài 2, Bài 3... để phân loại từ vựng và bài tập theo từng đề IELTS Writing Task 2.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Create Lesson Form -->
+          <form onsubmit="handleAddLesson(event)" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+            <h3 class="text-sm font-extrabold text-slate-800">+ Tạo bài học mới</h3>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Tên bài học <span class="text-rose-500">*</span></label>
+              <input type="text" id="new-lesson-title" required placeholder="VD: Bài 2: Education & Technology" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Đề bài IELTS (tùy chọn)</label>
+              <textarea id="new-lesson-prompt" rows="2" placeholder="Nhập đề bài Essay để hiển thị ở đầu trang..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+              + Tạo bài học
+            </button>
+          </form>
+
+          <!-- Existing Lessons List -->
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-extrabold text-slate-800">Danh sách bài học hiện có</h3>
+            <div id="mgr-lessons-list" class="space-y-2 max-h-[240px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Thêm từ vựng / Collocation mới -->
+      <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">2. Thêm &amp; Chỉnh sửa Collocations</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Thêm từng cụm từ hoặc dán danh sách nhiều dòng để nhập nhanh vào bài học.</p>
+          </div>
+          <div class="inline-flex bg-slate-100 p-1 rounded-xl self-start">
+            <button onclick="setAddCollocTab('single')" id="btn-colloc-single" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">Thêm từng cụm từ</button>
+            <button onclick="setAddCollocTab('bulk')" id="btn-colloc-bulk" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">Nhập nhanh hàng loạt</button>
+          </div>
+        </div>
+
+        <!-- Sub-tab 1: Single Add / Edit -->
+        <form id="form-colloc-single" onsubmit="handleSaveCollocation(event)" class="bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200 space-y-4">
+          <input type="hidden" id="edit-colloc-id" value="" />
+          <div class="flex items-center justify-between">
+            <h3 id="single-colloc-heading" class="text-sm font-extrabold text-indigo-800">+ Thêm Collocation mới</h3>
+            <button type="button" id="btn-cancel-edit" onclick="cancelEditColloc()" class="hidden text-xs font-bold text-rose-600 hover:underline">Hủy chỉnh sửa</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Thuộc bài học <span class="text-rose-500">*</span></label>
+              <select id="colloc-lesson-select" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Cụm từ / Collocation (Tiếng Anh) <span class="text-rose-500">*</span></label>
+              <input type="text" id="colloc-term" required placeholder="VD: bridge the digital divide" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Nghĩa tiếng Việt <span class="text-rose-500">*</span></label>
+              <input type="text" id="colloc-meaning" required placeholder="VD: Thu hẹp khoảng cách số" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Chủ đề (10 Topics chuẩn — bấm để chọn nhanh)</label>
+              <input type="text" id="colloc-topics" placeholder="Chọn hoặc nhập trong 10 chủ đề chuẩn..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <div id="colloc-topic-pills" class="flex flex-wrap gap-1 mt-1.5"></div>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Câu ví dụ (tùy chọn)</label>
+            <input type="text" id="colloc-example" placeholder="VD: Investing in rural internet infrastructure helps bridge the digital divide." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="submit" id="btn-save-colloc" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+              💾 Lưu Collocation
+            </button>
+          </div>
+        </form>
+
+        <!-- Sub-tab 2: Bulk Import -->
+        <div id="form-colloc-bulk" class="hidden bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200 space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Nhập vào bài học:</label>
+              <select id="bulk-lesson-select" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            </div>
+            <div class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-2 rounded-xl border border-indigo-200">
+              Định dạng mỗi dòng: <code class="font-extrabold">Cụm từ | Nghĩa | Chủ đề | Ví dụ</code>
+            </div>
+          </div>
+          <textarea id="bulk-textarea" oninput="updateBulkPreview()" rows="5" placeholder="bridge the digital divide | Thu hẹp khoảng cách số | Technology, Education | Public Wi-Fi helps bridge the digital divide.&#10;foster critical thinking | Thúc đẩy tư duy phản biện | Education | Interactive learning fosters critical thinking." class="w-full p-3.5 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span id="bulk-preview-count" class="text-xs font-extrabold text-slate-500">Phát hiện: 0 cụm từ hợp lệ</span>
+            <button type="button" onclick="handleBulkImport()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+              📥 Nhập tất cả vào bài đã chọn
+            </button>
+          </div>
+        </div>
+
+        <!-- Compact List of Collocations in Selected Lesson -->
+        <div class="space-y-2.5 pt-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-800">Collocations trong bài đang chọn (<span id="mgr-colloc-count">0</span>)</h3>
+          </div>
+          <div id="mgr-colloc-list" class="divide-y divide-slate-200 border border-slate-200 rounded-xl max-h-[280px] overflow-y-auto bg-white"></div>
+        </div>
+      </div>
+
+      <!-- 3. Thêm câu hỏi bài tập mới -->
+      <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h2 class="text-lg font-extrabold text-slate-900">3. Thêm câu hỏi bài tập mới (BT 1, BT 2, BT 4)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Tự bổ sung bài tập cho bất kỳ bài học nào. (Riêng BT 3 sẽ tự động tạo bài luyện Active Recall từ kho từ vựng của bài học đó!)</p>
+        </div>
+
+        <form onsubmit="handleAddExercise(event)" class="bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Chọn bài học</label>
+              <select id="ex-lesson-select" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Loại bài tập</label>
+              <select id="ex-type-select" onchange="renderExFormFields()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="ex1">BT 1: Sửa lỗi (Error Correction)</option>
+                <option value="ex2">BT 2: Nâng cấp câu (Lexical Upgrade)</option>
+                <option value="ex4">BT 4: Viết với Template (Guided Production)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="ex-dynamic-fields" class="space-y-3"></div>
+
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+            + Thêm câu hỏi bài tập
+          </button>
+        </form>
+      </div>
+
+      <!-- 4. Sao lưu & Chia sẻ dữ liệu -->
+      <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h2 class="text-lg font-extrabold text-slate-900">4. Sao lưu &amp; Chia sẻ dữ liệu (Backup &amp; Sync)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Xuất toàn bộ bài học, từ vựng, bài tập và tiến độ ra tệp <code>.JSON</code> để chuyển sang máy khác hoặc chia sẻ cho học viên.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="exportDataJSON()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition">
+            ⬇️ Xuất dữ liệu (.JSON)
+          </button>
+
+          <label class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-sm cursor-pointer transition">
+            ⬆️ Nhập dữ liệu (.JSON)
+            <input type="file" id="import-json-file" accept=".json" onchange="handleImportFileSelect(event)" class="hidden" />
+          </label>
+
+          <button onclick="requestResetData()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-sm transition ml-auto">
+            ↺ Khôi phục dữ liệu mặc định
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-semibold">
+      <span>IELTS Writing Task 2 — Luyện Collocations &amp; Template</span>
+      <span>Dữ liệu được tự động lưu trên trình duyệt (localStorage).</span>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== CUSTOM MODAL (NO alert/confirm) ==================== -->
+  <div id="app-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6 space-y-4">
+      <h3 id="modal-title" class="text-lg font-extrabold text-slate-900">Xác nhận</h3>
+      <p id="modal-message" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div id="modal-actions" class="flex flex-wrap justify-end gap-2.5 pt-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ==================== DEFAULT PRE-LOADED DATA (BÀI 1) ====================
+    function getDefaultData() {
+      return {
+        version: 2,
+        lessons: [
+          {
+            id: "lesson-1",
+            title: "Bài 1: Government Spending & Taxes",
+            prompt: "Some people think the government should pay for healthcare and education, but others believe it is not the government's responsibility. Discuss both views and give your opinion.",
+            collocations: [
+              { id: "c1", term: "fiscal sustainability", meaning: "Tính bền vững về tài khóa / ngân sách nhà nước", topics: "Government & Criminal Justice, Economics", example: "Greater individual responsibility can generate substantial benefits for fiscal sustainability." },
+              { id: "c2", term: "personal accountability", meaning: "Trách nhiệm cá nhân (tự chịu trách nhiệm cho quyết định)", topics: "Health, Education, Environment, Government & Criminal Justice", example: "Requiring co-payments encourages personal accountability in healthcare choices." },
+              { id: "c3", term: "distribute limited resources across competing priorities", meaning: "Phân bổ nguồn lực hữu hạn cho nhiều ưu tiên cạnh tranh", topics: "Government & Criminal Justice, Health, Society and Culture", example: "Governments are required to distribute limited resources across a wide range of competing priorities." },
+              { id: "c4", term: "excessive dependence on public expenditure", meaning: "Sự phụ thuộc quá mức vào chi tiêu công", topics: "Government & Criminal Justice, Society and Culture, Economics", example: "Requiring citizens to contribute can reduce excessive dependence on public expenditure." },
+              { id: "c5", term: "direct financial support towards those facing genuine hardship", meaning: "Hướng hỗ trợ tài chính tới người thực sự khó khăn", topics: "Government & Criminal Justice, Society and Culture", example: "Authorities can direct financial support towards those facing genuine hardship." },
+              { id: "c6", term: "mixed public-private systems", meaning: "Hệ thống kết hợp công – tư", topics: "Health, Education, Travel and Transportation", example: "The widespread use of mixed public-private systems epitomises this balanced approach." },
+              { id: "c7", term: "financially capable citizens", meaning: "Những công dân có khả năng tài chính", topics: "Government & Criminal Justice, Health, Education, Economics", example: "Financially capable citizens can contribute towards additional services." },
+              { id: "c8", term: "vulnerable groups / vulnerable citizens", meaning: "Các nhóm yếu thế / công dân dễ bị tổn thương", topics: "Society and Culture, Health", example: "Public resources should be concentrated more efficiently on vulnerable groups." },
+              { id: "c9", term: "intensify social inequality", meaning: "Làm trầm trọng thêm bất bình đẳng xã hội", topics: "Education, Health, Economics, Science and Technology, Society and Culture", example: "An excessive reliance on private payment may intensify social inequality." },
+              { id: "c10", term: "public investment / public provision", meaning: "Đầu tư công / sự cung ứng dịch vụ công từ nhà nước", topics: "Government & Criminal Justice, Travel and Transportation, Education, Health", example: "A strong emphasis on public provision yields profound benefits for society at large." },
+              { id: "c11", term: "reduce people's vulnerability to severe financial hardship", meaning: "Giảm nguy cơ rơi vào khó khăn tài chính nghiêm trọng", topics: "Health, Society and Culture, Economics, Work and Careers", example: "Publicly supported healthcare can reduce people's vulnerability to severe financial hardship." },
+              { id: "c12", term: "academically capable students from disadvantaged households", meaning: "Học sinh có năng lực học thuật từ gia đình khó khăn", topics: "Education, Society and Culture", example: "Affordable education enables academically capable students from disadvantaged households to succeed." },
+              { id: "c13", term: "equally compelling", meaning: "Thuyết phục không kém / Đáng chú ý tương đương", topics: "Education, Environment, Work and Careers, Government & Criminal Justice, Science and Technology, Health, Entertainment, Society and Culture, Economics, Travel and Transportation", example: "On a societal level, the advantages of public investment are equally compelling." },
+              { id: "c14", term: "broader healthcare access", meaning: "Khả năng tiếp cận dịch vụ chăm sóc sức khỏe rộng rãi hơn", topics: "Health, Government & Criminal Justice, Society and Culture", example: "Broader healthcare access can significantly improve population well-being." },
+              { id: "c15", term: "population well-being", meaning: "Sức khỏe, hạnh phúc và chất lượng sống của cộng đồng", topics: "Health, Environment, Society and Culture, Work and Careers", example: "Sustained investment in health directly enhances population well-being." },
+              { id: "c16", term: "strengthen social mobility", meaning: "Củng cố / thúc đẩy sự dịch chuyển xã hội (vươn lên thoát nghèo)", topics: "Education, Economics, Society and Culture, Work and Careers", example: "Educational opportunity can strengthen social mobility across generations." },
+              { id: "c17", term: "entrenched socioeconomic inequality", meaning: "Bất bình đẳng kinh tế – xã hội đã ăn sâu bén rễ (cố hữu)", topics: "Society and Culture, Education, Economics", example: "Public education helps reduce entrenched socioeconomic inequality." },
+              { id: "c18", term: "be regarded as a forward-thinking strategy", meaning: "Được xem như chiến lược mang tầm nhìn xa / hướng tới tương lai", topics: "Environment, Education, Science and Technology, Economics, Government & Criminal Justice", example: "Government expenditure in these sectors can be regarded as a forward-thinking strategy." },
+              { id: "c19", term: "human-capital development & labour productivity", meaning: "Phát triển vốn con người & năng suất lao động", topics: "Education, Work and Careers, Economics, Science and Technology", example: "Education contributes directly to human-capital development and labour productivity." },
+              { id: "c20", term: "a healthier and better-educated workforce", meaning: "Lực lượng lao động khỏe mạnh hơn và được giáo dục tốt hơn", topics: "Education, Health, Economics, Work and Careers", example: "A healthier and better-educated workforce drives long-term innovation." },
+              { id: "c21", term: "be capable of + V-ing", meaning: "Có khả năng làm gì (cấu trúc song song 3 V-ing)", topics: "Science and Technology, Education, Work and Careers, Society and Culture", example: "Workers are more capable of adapting to change, participating in high-skilled industries and contributing to growth." },
+              { id: "c22", term: "high-skilled industries", meaning: "Các ngành công nghiệp đòi hỏi trình độ chuyên môn / kỹ năng cao", topics: "Work and Careers, Economics, Education, Science and Technology", example: "A well-educated workforce can participate in high-skilled industries." },
+              { id: "c23", term: "contribute sustainably to national growth", meaning: "Đóng góp một cách bền vững vào sự tăng trưởng của quốc gia", topics: "Economics, Environment, Education, Science and Technology", example: "Investing in people helps them contribute sustainably to national growth." },
+              { id: "c24", term: "supplementary private provision", meaning: "Dịch vụ tư nhân bổ sung (song song dịch vụ cơ bản của nhà nước)", topics: "Health, Education, Travel and Transportation, Government & Criminal Justice", example: "Governments can guarantee basic care while allowing supplementary private provision." },
+              { id: "c25", term: "structural causes of inequality", meaning: "Những nguyên nhân mang tính cấu trúc / gốc rễ của bất bình đẳng", topics: "Society and Culture, Education, Government & Criminal Justice, Economics", example: "Public funding addresses not only immediate barriers but also the structural causes of inequality." }
+            ],
+            exercises: {
+              ex1: [
+                {
+                  id: "e1-1",
+                  sentence: "Governments often struggle to [distribute limited resources into competing priorities] during periods of economic recession.",
+                  answers: ["distribute limited resources across competing priorities", "across competing priorities"],
+                  displayAnswer: "distribute limited resources across competing priorities",
+                  explanation: "Giới từ chuẩn là distribute... across."
+                },
+                {
+                  id: "e1-2",
+                  sentence: "An excessive reliance on private tuition can [make social inequality stronger] and limit opportunities for low-income families.",
+                  answers: ["intensify social inequality"],
+                  displayAnswer: "intensify social inequality",
+                  explanation: "Động từ học thuật đi với social inequality là intensify."
+                },
+                {
+                  id: "e1-3",
+                  sentence: "Authorities should [direct financial support for those facing true hardship] instead of offering universal subsidies.",
+                  answers: ["direct financial support towards those facing genuine hardship", "direct financial support toward those facing genuine hardship"],
+                  displayAnswer: "direct financial support towards those facing genuine hardship",
+                  explanation: "Dùng direct... towards và genuine hardship."
+                },
+                {
+                  id: "e1-4",
+                  sentence: "Expanding vocational education should be [regarded like a future-thinking strategy] that directly boosts labour productivity.",
+                  answers: ["regarded as a forward-thinking strategy"],
+                  displayAnswer: "regarded as a forward-thinking strategy",
+                  explanation: "Cấu trúc be regarded as + forward-thinking strategy."
+                },
+                {
+                  id: "e1-5",
+                  sentence: "A healthier and better-educated workforce is more [capable to adapt with] technological change and participate in [high-skill industries].",
+                  multiRequired: ["capable of adapting to", "high-skilled"],
+                  displayAnswer: "capable of adapting to ... high-skilled industries",
+                  explanation: "be capable of + V-ing, adapt to, tính từ ghép high-skilled."
+                },
+                {
+                  id: "e1-6",
+                  sentence: "Short-term welfare payments rarely address the [deep socioeconomic inequality] or the [basic causes of inequality] in modern cities.",
+                  multiRequired: ["entrenched", "structural"],
+                  displayAnswer: "entrenched socioeconomic inequality ... structural causes of inequality",
+                  explanation: "Collocation chuẩn: entrenched socioeconomic inequality & structural causes of inequality."
+                }
+              ],
+              ex2: [
+                {
+                  id: "e2-1",
+                  promptHtml: "Asking <u>rich people</u> to pay for extra services helps the state keep <u>a stable national budget</u> and build <u>individual responsibility</u>.",
+                  keywords: ["financially capable citizens", "fiscal sustainability", "personal accountability"],
+                  sample: "Requiring financially capable citizens to contribute towards additional services helps the state maintain fiscal sustainability and foster personal accountability."
+                },
+                {
+                  id: "e2-2",
+                  promptHtml: "If citizens <u>rely too much on government money</u>, the state will have less funding to <u>focus public money on poor and weak groups</u>.",
+                  keywords: ["excessive dependence on public expenditure", "vulnerable groups"],
+                  sample: "Excessive dependence on public expenditure leaves the state with less capacity to concentrate public resources on vulnerable groups."
+                },
+                {
+                  id: "e2-3",
+                  promptHtml: "Free healthcare <u>makes people less likely to suffer from serious money problems</u> when they suddenly get sick.",
+                  keywords: ["reduce", "vulnerability", "severe financial hardship"],
+                  sample: "Publicly supported healthcare reduces people's vulnerability to severe financial hardship when unexpected illness occurs."
+                },
+                {
+                  id: "e2-4",
+                  promptHtml: "Giving scholarships to <u>smart students from poor families</u> helps them <u>move up to a higher social class</u>.",
+                  keywords: ["academically capable students", "disadvantaged households", "strengthen social mobility"],
+                  sample: "Providing scholarships for academically capable students from disadvantaged households helps strengthen social mobility."
+                },
+                {
+                  id: "e2-5",
+                  promptHtml: "Better hospitals and clinics can improve <u>the overall health and happiness of citizens</u>, while <u>private services added alongside public ones</u> still preserve consumer choice.",
+                  keywords: ["broader healthcare access", "population well-being", "supplementary private provision"],
+                  sample: "Broader healthcare access can improve population well-being, while supplementary private provision still preserves consumer choice."
+                }
+              ],
+              ex3: [
+                { text: "In rapidly developing economies, sustained " },
+                { id: 1, hint: "p... i...", answers: ["public investment"], width: "w-40" },
+                { text: " in public transport and higher education is not merely a social expense; it can be regarded as a " },
+                { id: 2, hint: "f...-t...", answers: ["forward-thinking"], width: "w-36" },
+                { text: " strategy. On a societal level, the benefits are " },
+                { id: 3, hint: "e... c...", answers: ["equally compelling"], width: "w-40" },
+                { text: " because affordable transit improves " },
+                { id: 4, hint: "p... w...-b...", answers: ["population well-being", "population wellbeing"], width: "w-44" },
+                { text: " by reducing daily stress and pollution, while accessible universities strengthen " },
+                { id: 5, hint: "s... m...", answers: ["social mobility"], width: "w-36" },
+                { text: " and curb " },
+                { id: 6, hint: "e...", answers: ["entrenched"], width: "w-28" },
+                { text: " socioeconomic inequality. On a larger economic scale, such policies contribute directly to " },
+                { id: 7, hint: "h...-c...", answers: ["human-capital", "human capital"], width: "w-36" },
+                { text: " development and " },
+                { id: 8, hint: "l... p...", answers: ["labour productivity", "labor productivity"], width: "w-40" },
+                { text: ". Specifically, a healthier and " },
+                { id: 9, hint: "b...-e...", answers: ["better-educated"], width: "w-36" },
+                { text: " workforce is far more capable of participating in " },
+                { id: 10, hint: "h...-s...", answers: ["high-skilled"], width: "w-32" },
+                { text: " industries and contributing " },
+                { id: 11, hint: "s...", answers: ["sustainably"], width: "w-28" },
+                { text: " to national growth. Meanwhile, adopting " },
+                { id: 12, hint: "m... p...-p...", answers: ["mixed public-private"], width: "w-44" },
+                { text: " systems allows governments to maintain fiscal " },
+                { id: 13, hint: "s...", answers: ["sustainability"], width: "w-32" },
+                { text: " without neglecting " },
+                { id: 14, hint: "v...", answers: ["vulnerable"], width: "w-28" },
+                { text: " groups." }
+              ],
+              ex4: [
+                {
+                  id: "e4-1",
+                  badge: "AI & Work — Refutation",
+                  vi: "Tuy nhiên, những kết quả tích cực của tự động hóa không nên bị thổi phồng mà cần được nhìn nhận thận trọng, vì sự phụ thuộc quá mức vào AI có thể làm trầm trọng thêm bất bình đẳng xã hội và tạo áp lực dài hạn lên các nhóm yếu thế.",
+                  chips: ["should not be overstated", "interpreted with caution", "intensify social inequality", "vulnerable groups"],
+                  sample: "Nevertheless, these positive outcomes of automation should not be overstated and should instead be interpreted with caution, as an excessive reliance on AI may intensify social inequality and create long-term pressure on vulnerable groups."
+                },
+                {
+                  id: "e4-2",
+                  badge: "Environment — Economic scale",
+                  vi: "Trên quy mô kinh tế lớn hơn, đầu tư công vào năng lượng tái tạo có thể được xem là một chiến lược mang tầm nhìn xa vì nó thúc đẩy các ngành công nghiệp kỹ năng cao và đóng góp bền vững vào tăng trưởng quốc gia.",
+                  chips: ["larger economic scale", "forward-thinking strategy", "high-skilled industries", "contribute sustainably to national growth"],
+                  sample: "On a larger economic scale, public investment in renewable energy can be regarded as a forward-thinking strategy because it fosters high-skilled industries and contributes sustainably to national growth."
+                },
+                {
+                  id: "e4-3",
+                  badge: "Education — Comparison",
+                  vi: "So với việc chỉ dựa vào học phí cá nhân, hỗ trợ tài chính từ chính phủ mang lại lợi ích bền vững và sâu rộng hơn vì nó giải quyết không chỉ rào cản tài chính trước mắt mà cả những nguyên nhân mang tính cấu trúc của sự bất bình đẳng.",
+                  chips: ["Compared with", "sustainable and far-reaching benefits", "not only", "structural causes of inequality"],
+                  sample: "Compared with relying solely on private tuition, government financial support may deliver more sustainable and far-reaching benefits because it addresses not only immediate financial barriers but also the structural causes of inequality."
+                },
+                {
+                  id: "e4-4",
+                  badge: "Healthcare — Example",
+                  vi: "Một ví dụ điển hình có thể thấy rõ ở các nước áp dụng hệ thống kết hợp công – tư, nơi chính phủ đảm bảo khả năng tiếp cận y tế rộng rãi hơn trong khi công dân có khả năng tài chính đóng góp cho dịch vụ tư nhân bổ sung.",
+                  chips: ["pertinent example", "mixed public-private systems", "broader healthcare access", "financially capable citizens", "supplementary private provision"],
+                  sample: "A pertinent example can be evidently observed in countries adopting mixed public-private systems, where governments guarantee broader healthcare access while financially capable citizens contribute towards supplementary private provision."
+                }
+              ]
+            }
+          },
+          {
+            id: "lesson-2",
+            title: "Bài 2: Hosting International Sports Events",
+            prompt: "Some people think that hosting international sports events is good for the country, while some people think it is bad. Discuss both views and state your opinion.",
+            collocations: [
+              { id: "l2-c1", term: "impose substantial financial burdens on public budgets", meaning: "Đặt gánh nặng tài chính đáng kể lên ngân sách nhà nước", topics: "Health, Government & Criminal Justice, Travel and Transportation", example: "Major competitions can impose substantial financial burdens on public budgets." },
+              { id: "l2-c2", term: "exert detrimental effects on / in terms of", meaning: "Gây ra những tác động bất lợi đối với / về mặt...", topics: "Environment, Science and Technology, Travel and Transportation, Society and Culture", example: "Hosting international sports events may exert several detrimental effects in terms of public expenditure." },
+              { id: "l2-c3", term: "long-term financial sustainability", meaning: "Tính bền vững về tài chính trong dài hạn", topics: "Government & Criminal Justice, Economics", example: "Enormous budgets for short-term facilities threaten long-term financial sustainability." },
+              { id: "l2-c4", term: "economic returns", meaning: "Lợi nhuận kinh tế / Hiệu quả thu hồi vốn về mặt kinh tế", topics: "Health, Travel and Transportation, Work and Careers, Education, Science and Technology", example: "The economic returns of mega sporting events can be highly uncertain." },
+              { id: "l2-c5", term: "fail to materialise", meaning: "Không trở thành hiện thực / không diễn ra như kỳ vọng (Band 8.0+)", topics: "Economics, Work and Careers, Government & Criminal Justice, Science and Technology", example: "Problems arise when projected tourism revenue fails to materialise after the event." },
+              { id: "l2-c6", term: "purpose-built sporting venues", meaning: "Các địa điểm/công trình thể thao được xây dựng chuyên biệt", topics: "Health, Society and Culture, Government & Criminal Justice", example: "Many purpose-built sporting venues are used intensively for only a short period." },
+              { id: "l2-c7", term: "become underused / poorly utilised", meaning: "Trở nên bị sử dụng dưới mức công suất / ít được dùng đến / bỏ không", topics: "Health, Travel and Transportation, Society and Culture", example: "Purpose-built stadiums often become underused once the competition ends." },
+              { id: "l2-c8", term: "the persistence of [something]", meaning: "Sự tồn tại dai dẳng / kéo dài của điều gì đó (hiện tượng tiêu cực)", topics: "Society and Culture, Government & Criminal Justice", example: "The persistence of expensive but poorly utilised stadiums epitomises this problem." },
+              { id: "l2-c9", term: "short-term international prestige", meaning: "Uy tín / danh tiếng quốc tế ngắn hạn (sự hào nhoáng tức thời)", topics: "Health, Government & Criminal Justice, Science and Technology", example: "Some governments prioritise short-term international prestige over long-term public value." },
+              { id: "l2-c10", term: "long-term public value", meaning: "Giá trị công cộng dài hạn (lợi ích thiết thực, lâu dài cho người dân)", topics: "Government & Criminal Justice, Society and Culture, Travel and Transportation, Entertainment", example: "Repurposing stadiums allows infrastructure to generate continuing public value." },
+              { id: "l2-c11", term: "substantial maintenance costs", meaning: "Chi phí bảo trì, duy tu đáng kể", topics: "Travel and Transportation, Society and Culture, Government & Criminal Justice", example: "Underused facilities leave taxpayers responsible for substantial maintenance costs." },
+              { id: "l2-c12", term: "create resentment among [communities]", meaning: "Tạo ra sự bất mãn / phẫn nộ trong cộng đồng", topics: "Travel and Transportation, Society and Culture, Government & Criminal Justice", example: "Disruption to local residents may create resentment among communities." },
+              { id: "l2-c13", term: "realistic budgeting & transparent procurement", meaning: "Lập ngân sách thực tế & đấu thầu/mua sắm công minh bạch", topics: "Government & Criminal Justice, Travel and Transportation, Economics", example: "Negative effects can be mitigated through realistic budgeting and transparent procurement." },
+              { id: "l2-c14", term: "post-event reuse planning", meaning: "Kế hoạch tái sử dụng sau sự kiện", topics: "Health, Entertainment, Society and Culture, Environment", example: "Effective post-event reuse planning prevents stadiums from becoming white elephants." },
+              { id: "l2-c15", term: "stronger institutional supervision", meaning: "Sự giám sát chặt chẽ hơn từ các cơ quan / thể chế", topics: "Government & Criminal Justice, Work and Careers, Economics, Environment", example: "Cost overruns can be curbed through stronger institutional supervision." },
+              { id: "l2-c16", term: "hospitality (industry)", meaning: "Ngành dịch vụ lưu trú, nhà hàng, khách sạn, ăn uống", topics: "Travel and Transportation, Health, Work and Careers, Economics", example: "Major tournaments create employment opportunities in tourism and hospitality." },
+              { id: "l2-c17", term: "national visibility", meaning: "Mức độ hiện diện / vị thế và hình ảnh quốc gia trên trường quốc tế", topics: "Health, Travel and Transportation, Society and Culture, Government & Criminal Justice", example: "Hosting global competitions can significantly enhance national visibility." },
+              { id: "l2-c18", term: "interest in physical activity", meaning: "Sự quan tâm / hứng thú đối với việc rèn luyện thể chất", topics: "Health, Education, Society and Culture", example: "High-profile competitions inspire younger generations' interest in physical activity." },
+              { id: "l2-c19", term: "high-profile competitions", meaning: "Các giải đấu tầm cỡ, thu hút sự chú ý lớn của truyền thông và công chúng", topics: "Health, Entertainment, Society and Culture", example: "High-profile competitions encourage greater public participation in sport." },
+              { id: "l2-c20", term: "urban transport networks", meaning: "Mạng lưới giao thông đô thị", topics: "Travel and Transportation, Society and Culture, Environment", example: "Strategic expenditure accelerates investment in airports and urban transport networks." },
+              { id: "l2-c21", term: "commercial districts", meaning: "Khu thương mại", topics: "Society and Culture, Work and Careers, Economics", example: "Competition venues can later be incorporated into schools or commercial districts." },
+              { id: "l2-c22", term: "infrastructure modernisation", meaning: "Hiện đại hóa cơ sở hạ tầng", topics: "Economics, Travel and Transportation, Society and Culture", example: "Well-planned events combine tourism revenue with infrastructure modernisation." },
+              { id: "l2-c23", term: "embedded within long-term development strategies", meaning: "Được lồng ghép / gắn chặt trong các chiến lược phát triển dài hạn", topics: "Government & Criminal Justice, Economics, Environment, Education, Society and Culture", example: "Competitions embedded within long-term development strategies deliver sustainable benefits." }
+            ],
+            exercises: {
+              ex1: [
+                {
+                  id: "l2-e1-1",
+                  sentence: "Hosting the Olympic Games can [put heavy money burdens on] public budgets if infrastructure costs exceed initial estimates.",
+                  answers: ["impose substantial financial burdens on"],
+                  displayAnswer: "impose substantial financial burdens on",
+                  explanation: "Động từ học thuật chuẩn là impose... burdens on."
+                },
+                {
+                  id: "l2-e1-2",
+                  sentence: "Optimistic tourism forecasts often [fail to materialising] once the international media spotlight moves elsewhere.",
+                  answers: ["fail to materialise", "fail to materialize"],
+                  displayAnswer: "fail to materialise",
+                  explanation: "Cấu trúc chuẩn: fail to + V-inf (materialise)."
+                },
+                {
+                  id: "l2-e1-3",
+                  sentence: "Many cities are left with [purpose-building sporting venues] that require substantial maintenance costs every year.",
+                  answers: ["purpose-built sporting venues"],
+                  displayAnswer: "purpose-built sporting venues",
+                  explanation: "Tính từ ghép mang nghĩa bị động là purpose-built."
+                },
+                {
+                  id: "l2-e1-4",
+                  sentence: "Poorly planned mega-events frequently [make resentment to] local residents who suffer from severe traffic congestion.",
+                  answers: ["create resentment among"],
+                  displayAnswer: "create resentment among",
+                  explanation: "Collocation + giới từ chuẩn: create resentment among + nhóm người."
+                },
+                {
+                  id: "l2-e1-5",
+                  sentence: "Negative economic impacts can be substantially mitigated [by realistic budget] and transparent procurement.",
+                  answers: ["through realistic budgeting", "by realistic budgeting"],
+                  displayAnswer: "through realistic budgeting",
+                  explanation: "Dùng danh động từ budgeting chỉ hoạt động lập ngân sách."
+                },
+                {
+                  id: "l2-e1-6",
+                  sentence: "Mega-projects deliver lasting benefits only when they are [embedded inside] long-term development strategies.",
+                  answers: ["embedded within"],
+                  displayAnswer: "embedded within",
+                  explanation: "Giới từ học thuật chuẩn: embedded within + strategies/frameworks."
+                }
+              ],
+              ex2: [
+                {
+                  id: "l2-e2-1",
+                  promptHtml: "Building huge stadiums just for one tournament can <u>have very bad effects on</u> a country's <u>ability to keep its finances stable over many years</u>.",
+                  keywords: ["exert detrimental effects on", "long-term financial sustainability"],
+                  sample: "Constructing massive stadiums for a single tournament can exert detrimental effects on a country's long-term financial sustainability."
+                },
+                {
+                  id: "l2-e2-2",
+                  promptHtml: "Some governments care more about <u>looking good to other countries for a few weeks</u> than creating <u>useful things that help local people for many years</u>.",
+                  keywords: ["short-term international prestige", "long-term public value"],
+                  sample: "Some governments prioritise short-term international prestige over creating long-term public value for local residents."
+                },
+                {
+                  id: "l2-e2-3",
+                  promptHtml: "After the games finish, old stadiums can be <u>turned into</u> schools or <u>areas with shops and offices</u> so they stay useful.",
+                  keywords: ["incorporated into", "commercial districts", "continuing public value"],
+                  sample: "After the games end, former competition venues can be incorporated into schools or commercial districts so that they generate continuing public value."
+                },
+                {
+                  id: "l2-e2-4",
+                  promptHtml: "Big sports tournaments can <u>make more people know about the country</u> and <u>make young people want to do more exercise</u>.",
+                  keywords: ["national visibility", "interest in physical activity"],
+                  sample: "Major sporting tournaments can strengthen national visibility and stimulate interest in physical activity among young people."
+                },
+                {
+                  id: "l2-e2-5",
+                  promptHtml: "Hosting global events can <u>speed up spending on</u> <u>city buses, trains, and roads</u> and help <u>upgrade old public facilities</u>.",
+                  keywords: ["urban transport networks", "infrastructure modernisation"],
+                  sample: "Hosting global events can accelerate investment in urban transport networks and contribute to infrastructure modernisation."
+                }
+              ],
+              ex3: [
+                { text: "While mega-events such as World Expos can enhance " },
+                { id: 1, hint: "n... v...", answers: ["national visibility"], width: "w-40" },
+                { text: " and boost the local " },
+                { id: 2, hint: "h...", answers: ["hospitality"], width: "w-32" },
+                { text: " sector, critics warn that they often impose substantial " },
+                { id: 3, hint: "f... b...", answers: ["financial burdens"], width: "w-40" },
+                { text: " on public budgets. The " },
+                { id: 4, hint: "p...", answers: ["persistence"], width: "w-32" },
+                { text: " of expensive pavilions that quickly become " },
+                { id: 5, hint: "u...", answers: ["underused"], width: "w-32" },
+                { text: " after the closing ceremony demonstrates the risk of prioritising short-term international " },
+                { id: 6, hint: "p...", answers: ["prestige"], width: "w-28" },
+                { text: " over long-term " },
+                { id: 7, hint: "p... v...", answers: ["public value"], width: "w-36" },
+                { text: ". When projected " },
+                { id: 8, hint: "e... r...", answers: ["economic returns"], width: "w-40" },
+                { text: " fail to " },
+                { id: 9, hint: "m...", answers: ["materialise", "materialize"], width: "w-32" },
+                { text: ", taxpayers are left covering substantial " },
+                { id: 10, hint: "m... c...", answers: ["maintenance costs"], width: "w-40" },
+                { text: ", which can create " },
+                { id: 11, hint: "r...", answers: ["resentment"], width: "w-32" },
+                { text: " among local communities. Nevertheless, these drawbacks can be mitigated through realistic " },
+                { id: 12, hint: "b...", answers: ["budgeting"], width: "w-32" },
+                { text: ", post-event " },
+                { id: 13, hint: "r...", answers: ["reuse"], width: "w-28" },
+                { text: " planning, and embedding projects within long-term development " },
+                { id: 14, hint: "s...", answers: ["strategies"], width: "w-32" },
+                { text: "." }
+              ],
+              ex4: [
+                {
+                  id: "l2-e4-1",
+                  badge: "Mega-Events — Explain",
+                  vi: "Để giải thích rõ hơn, việc đầu tư quá mức vào các địa điểm thể thao xây dựng chuyên biệt có thể làm giảm nguồn ngân sách dành cho các ưu tiên thiết yếu khác như y tế và giáo dục.",
+                  chips: ["To further explain", "excessive investment in", "purpose-built sporting venues", "essential priorities"],
+                  sample: "To further explain, excessive investment in purpose-built sporting venues can reduce the amount of funding available for other essential priorities such as healthcare and education."
+                },
+                {
+                  id: "l2-e4-2",
+                  badge: "Urban Infrastructure — Refutation",
+                  vi: "Tuy nhiên, những tác động tiêu cực này không nên bị thổi phồng, vì chúng có thể được giảm thiểu đáng kể thông qua việc lập ngân sách thực tế, đấu thầu minh bạch và giám sát thể chế chặt chẽ hơn.",
+                  chips: ["should not be overstated", "substantially mitigated through", "realistic budgeting", "transparent procurement", "institutional supervision"],
+                  sample: "Nevertheless, these negative effects should not be overstated, as they can be substantially mitigated through realistic budgeting, transparent procurement and stronger institutional supervision."
+                },
+                {
+                  id: "l2-e4-3",
+                  badge: "Sports & Youth — Societal level",
+                  vi: "Vượt ra ngoài lợi ích cá nhân, ở cấp độ xã hội, các giải đấu tầm cỡ có thể củng cố sự tham gia của cộng đồng và khơi dậy sự hứng thú đối với việc rèn luyện thể chất ở giới trẻ.",
+                  chips: ["Beyond individual empowerment", "societal level", "high-profile competitions", "public participation", "interest in physical activity"],
+                  sample: "Beyond individual empowerment, on a societal level, high-profile competitions can strengthen public participation and stimulate interest in physical activity among younger generations."
+                },
+                {
+                  id: "l2-e4-4",
+                  badge: "Public Investment — Comparison",
+                  vi: "So với các dự án chỉ theo đuổi danh tiếng quốc tế ngắn hạn, hạ tầng được lồng ghép trong các chiến lược phát triển dài hạn mang lại lợi ích bền vững hơn vì nó thúc đẩy hiện đại hóa hạ tầng và giá trị công cộng lâu dài.",
+                  chips: ["Compared with", "short-term international prestige", "embedded within long-term development strategies", "infrastructure modernisation", "long-term public value"],
+                  sample: "Compared with projects pursued merely for short-term international prestige, infrastructure embedded within long-term development strategies delivers more sustainable benefits because it fosters infrastructure modernisation and long-term public value."
+                }
+              ]
+            }
+          }
+        ],
+        mastery: {} // { [collocId]: 'mastered' | 'review' }
+      };
+    }
+
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY = 'ielts_colloc_app_v3';
+    const CANONICAL_TOPICS = [
+      "Education",
+      "Environment",
+      "Work and Careers",
+      "Government & Criminal Justice",
+      "Science and Technology",
+      "Health",
+      "Entertainment",
+      "Society and Culture",
+      "Economics",
+      "Travel and Transportation"
+    ];
+
+    function normalizeTopicToCanonical(rawTopic) {
+      const t = (rawTopic || '').toLowerCase().trim();
+      if (!t) return null;
+      if (t.includes('educat') || t.includes('scholarship') || t.includes('tuition')) return 'Education';
+      if (t.includes('environ') || t.includes('sustainab')) return 'Environment';
+      if (t.includes('work') || t.includes('employ') || t.includes('career') || t.includes('business') || t.includes('labour')) return 'Work and Careers';
+      if (t.includes('govern') || t.includes('tax') || t.includes('crime') || t.includes('law') || t.includes('public') || t.includes('foreign aid') || t.includes('anti-corruption') || t.includes('policy') || t.includes('diplomacy') || t.includes('mega-project') || t.includes('space') || t.includes('exhibition')) return 'Government & Criminal Justice';
+      if (t.includes('tech') || t.includes('science') || t.includes('ai') || t.includes('innovat') || t.includes('research')) return 'Science and Technology';
+      if (t.includes('health') || t.includes('lifestyle') || t.includes('fitness') || t.includes('sport')) return 'Health';
+      if (t.includes('entertain') || t.includes('media') || t.includes('art') || t.includes('sponsor')) return 'Entertainment';
+      if (t.includes('societ') || t.includes('cultur') || t.includes('welfare') || t.includes('poverty') || t.includes('inequal') || t.includes('ageing') || t.includes('urban') || t.includes('housing') || t.includes('youth') || t.includes('global') || t.includes('immigrat') || t.includes('social')) return 'Society and Culture';
+      if (t.includes('econom') || t.includes('financ') || t.includes('pension') || t.includes('forecast')) return 'Economics';
+      if (t.includes('travel') || t.includes('transport') || t.includes('touris') || t.includes('infrastruct') || t.includes('architect')) return 'Travel and Transportation';
+      if (t.includes('mọi chủ đề')) return 'ALL_TOPICS';
+      return null;
+    }
+
+    function getCanonicalTopicsForItem(item) {
+      const parts = (item.topics || '').split(',').map(s => s.trim()).filter(Boolean);
+      const result = new Set();
+      parts.forEach(p => {
+        if (CANONICAL_TOPICS.includes(p)) {
+          result.add(p);
+        } else {
+          const mapped = normalizeTopicToCanonical(p);
+          if (mapped === 'ALL_TOPICS') {
+            CANONICAL_TOPICS.forEach(ct => result.add(ct));
+          } else if (mapped) {
+            result.add(mapped);
+          }
+        }
+      });
+      return Array.from(result);
+    }
+    let appData = loadAppData();
+    let currentLessonId = appData.lessons[0]?.id || 'ALL';
+    let currentTab = 'tab1';
+
+    // Session exercise scores
+    let ex1CorrectMap = {};
+    let ex2DoneMap = {};
+    let ex3CorrectMap = {};
+    let ex4DoneMap = {};
+
+    // Flashcard state
+    let fcDeck = [];
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let fcFilter = 'all';
+    let fcTopic = '';
+    let fcLang = 'en'; // 'en' = Anh -> Việt, 'vi' = Việt -> Anh
+
+    function loadAppData() {
+      const defaults = getDefaultData();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ielts_colloc_app_v2');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.lessons) && parsed.lessons.length > 0) {
+            if (!parsed.mastery) parsed.mastery = {};
+            // Auto-sync any new built-in default lessons (e.g. lesson-2) if missing
+            const existingIds = new Set(parsed.lessons.map(l => l.id));
+            defaults.lessons.forEach(defLesson => {
+              if (!existingIds.has(defLesson.id)) {
+                parsed.lessons.push(defLesson);
+              }
+            });
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return defaults;
+    }
+
+    function saveAppData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        showToast('Không thể lưu vào trình duyệt (hết dung lượng bộ nhớ).', 'error');
+      }
+      updateHeaderStats();
+    }
+
+    function genId(prefix) {
+      return prefix + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+    }
+
+    function normalizeText(str) {
+      return (str || '').toLowerCase().replace(/\s+/g, ' ').replace(/[.,;!?]+$/g, '').trim();
+    }
+
+    function escapeHtml(str) {
+      return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // ==================== TOAST & MODAL ====================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-600 text-white'
+        : type === 'info'
+          ? 'bg-slate-800 text-white'
+          : 'bg-emerald-600 text-white';
+      el.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-sm font-bold flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto`;
+      el.textContent = message;
+      container.appendChild(el);
+      requestAnimationFrame(() => {
+        el.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function showModal({ title, message, buttons }) {
+      const modal = document.getElementById('app-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      const actions = document.getElementById('modal-actions');
+      actions.innerHTML = '';
+      buttons.forEach(b => {
+        const btn = document.createElement('button');
+        btn.textContent = b.label;
+        btn.className = b.className || 'px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
+        btn.onclick = () => {
+          closeModal();
+          if (b.onClick) b.onClick();
+        };
+        actions.appendChild(btn);
+      });
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('app-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== LESSON HELPERS ====================
+    function getActiveCollocations() {
+      if (currentLessonId === 'ALL') {
+        return appData.lessons.flatMap(l => l.collocations.map(c => ({ ...c, lessonId: l.id, lessonTitle: l.title })));
+      }
+      const lesson = appData.lessons.find(l => l.id === currentLessonId);
+      return lesson ? lesson.collocations.map(c => ({ ...c, lessonId: lesson.id, lessonTitle: lesson.title })) : [];
+    }
+
+    function getActiveLessonForExercises() {
+      if (currentLessonId === 'ALL') return appData.lessons[0];
+      return appData.lessons.find(l => l.id === currentLessonId) || appData.lessons[0];
+    }
+
+    function populateLessonSelectors() {
+      const headerSel = document.getElementById('lesson-selector');
+      const lessonOptions = appData.lessons.map(l => `<option value="${l.id}">${escapeHtml(l.title)}</option>`).join('');
+      headerSel.innerHTML = lessonOptions + `<option value="ALL">📚 Tất cả các bài (${appData.lessons.length} bài)</option>`;
+      headerSel.value = currentLessonId;
+
+      // Sync manager dropdowns (only real lessons, not ALL)
+      ['colloc-lesson-select', 'bulk-lesson-select', 'ex-lesson-select'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prev = el.value;
+        el.innerHTML = lessonOptions;
+        if (appData.lessons.some(l => l.id === prev)) {
+          el.value = prev;
+        } else if (currentLessonId !== 'ALL') {
+          el.value = currentLessonId;
+        }
+      });
+
+      updatePromptBanner();
+    }
+
+    function updatePromptBanner() {
+      const banner = document.getElementById('lesson-prompt-banner');
+      const textEl = document.getElementById('lesson-prompt-text');
+      if (currentLessonId === 'ALL') {
+        banner.classList.add('hidden');
+        return;
+      }
+      const lesson = appData.lessons.find(l => l.id === currentLessonId);
+      if (lesson && lesson.prompt && lesson.prompt.trim()) {
+        textEl.textContent = lesson.prompt;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function updateHeaderStats() {
+      const list = getActiveCollocations();
+      const mastered = list.filter(c => appData.mastery[c.id] === 'mastered').length;
+      const review = list.filter(c => appData.mastery[c.id] === 'review').length;
+
+      document.getElementById('header-total-vocab').textContent = list.length;
+      document.getElementById('header-mastered-vocab').textContent = mastered;
+      document.getElementById('table-count-badge').textContent = list.length;
+      document.getElementById('stat-mastered').textContent = mastered;
+      document.getElementById('stat-review').textContent = review;
+    }
+
+    function onLessonChange(lessonId) {
+      currentLessonId = lessonId;
+      ex1CorrectMap = {};
+      ex2DoneMap = {};
+      ex3CorrectMap = {};
+      ex4DoneMap = {};
+      populateLessonSelectors();
+      refreshAllViews();
+    }
+
+    function refreshAllViews() {
+      updateHeaderStats();
+      populateTopicFilter();
+      rebuildFlashcardDeck();
+      if (!document.getElementById('view-quiz').classList.contains('hidden')) {
+        startVocabQuiz();
+      } else {
+        vqQuestions = [];
+      }
+      renderVocabTable();
+      renderEx1();
+      renderEx2();
+      renderEx3();
+      renderEx4();
+      renderManagerLists();
+    }
+
+    // ==================== NAVIGATION TABS ====================
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-slate-50', 'text-slate-900', 'border-indigo-500');
+        btn.classList.add('bg-slate-800/60', 'text-slate-300', 'border-transparent', 'hover:bg-slate-800', 'hover:text-white');
+      });
+
+      const activeBtn = document.getElementById('btn-' + tabId);
+      activeBtn.classList.remove('bg-slate-800/60', 'text-slate-300', 'border-transparent', 'hover:bg-slate-800', 'hover:text-white');
+      activeBtn.classList.add('bg-slate-50', 'text-slate-900', 'border-indigo-500');
+
+      if (tabId === 'tab6') renderManagerLists();
+    }
+
+    // ==================== TAB 1: FLASHCARDS, QUIZ & LOOKUP ====================
+    let vqQuestions = [];
+    let vqSubmitted = false;
+
+    function setVocabMode(mode) {
+      const views = {
+        flashcard: document.getElementById('view-flashcard'),
+        quiz: document.getElementById('view-quiz'),
+        table: document.getElementById('view-table')
+      };
+      const btns = {
+        flashcard: document.getElementById('mode-flashcard'),
+        quiz: document.getElementById('mode-quiz'),
+        table: document.getElementById('mode-table')
+      };
+      Object.keys(views).forEach(k => {
+        if (k === mode) {
+          views[k].classList.remove('hidden');
+          btns[k].className = 'px-3.5 py-2 rounded-lg text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm';
+        } else {
+          views[k].classList.add('hidden');
+          btns[k].className = 'px-3.5 py-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900';
+        }
+      });
+
+      if (mode === 'table') {
+        renderVocabTable();
+      } else if (mode === 'quiz' && vqQuestions.length === 0) {
+        startVocabQuiz();
+      }
+    }
+
+    function setVqPreset(val) {
+      const pool = getVqPool();
+      const input = document.getElementById('vq-count');
+      if (val === 'all') {
+        input.value = Math.max(1, pool.length);
+      } else {
+        input.value = val;
+      }
+      startVocabQuiz();
+    }
+
+    function getVqPool() {
+      let pool = getActiveCollocations();
+      const topic = document.getElementById('vq-topic-filter')?.value || '';
+      if (topic) {
+        pool = pool.filter(c => getCanonicalTopicsForItem(c).includes(topic));
+      }
+      const src = document.getElementById('vq-source-filter')?.value || 'all';
+      if (src === 'unmastered') {
+        pool = pool.filter(c => appData.mastery[c.id] !== 'mastered');
+      }
+      return pool;
+    }
+
+    function startVocabQuiz() {
+      const pool = getVqPool();
+      const stage = document.getElementById('vq-stage');
+      if (!pool.length) {
+        vqQuestions = [];
+        stage.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center space-y-2">
+          <p class="text-slate-600 font-bold">Không có từ vựng nào trong nguồn đã chọn để tạo bài kiểm tra.</p>
+          <p class="text-xs text-slate-400">Hãy chuyển nguồn sang "Tất cả từ trong bài" hoặc thêm từ vựng mới.</p>
+        </div>`;
+        return;
+      }
+
+      const countInput = document.getElementById('vq-count');
+      let requested = parseInt(countInput.value, 10);
+      if (isNaN(requested) || requested < 1) requested = 1;
+      const actualCount = Math.min(requested, pool.length);
+
+      // Shuffle copy of pool and slice actualCount
+      const shuffled = [...pool];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      vqQuestions = shuffled.slice(0, actualCount);
+      vqSubmitted = false;
+      renderVocabQuiz();
+    }
+
+    function toggleVqHints() {
+      const show = document.getElementById('vq-show-hint').checked;
+      document.querySelectorAll('.vq-hint-line').forEach(el => {
+        el.classList.toggle('hidden', !show);
+      });
+    }
+
+    function renderVocabQuiz() {
+      const stage = document.getElementById('vq-stage');
+      const showHint = document.getElementById('vq-show-hint').checked;
+
+      stage.innerHTML = `
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-sm font-bold text-slate-600">
+            Đề luyện tập gồm <span class="text-indigo-700 font-extrabold">${vqQuestions.length}</span> câu hỏi (gõ tiếng Anh &amp; nhấn <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-xs">Enter</kbd> để kiểm tra từng câu hoặc chấm toàn bộ bên dưới).
+          </div>
+          <div id="vq-score-badge" class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 text-sm font-extrabold">
+            Kết quả: 0 / ${vqQuestions.length}
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          ${vqQuestions.map((item, idx) => `
+            <div id="vq-card-${idx}" class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 transition space-y-2.5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                  <div>
+                    <p class="text-base font-extrabold text-slate-900">${escapeHtml(item.meaning)}</p>
+                    ${item.topics ? `<p class="text-[11px] font-bold text-slate-400 mt-0.5">Chủ đề: ${escapeHtml(item.topics)}</p>` : ''}
+                    <p class="vq-hint-line ${showHint ? '' : 'hidden'} text-xs font-bold text-indigo-600 mt-1">
+                      Gợi ý: <code class="bg-indigo-50 px-1.5 py-0.5 rounded">${escapeHtml(makeFirstLetterHint(item.term))}</code>
+                    </p>
+                  </div>
+                </div>
+                <span id="vq-status-${idx}" class="text-xs font-extrabold self-start sm:self-center"></span>
+              </div>
+
+              <div class="sm:pl-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <input
+                  type="text"
+                  id="vq-in-${idx}"
+                  onkeydown="if(event.key==='Enter'){ event.preventDefault(); checkSingleVq(${idx}); }"
+                  placeholder="Nhập cụm tiếng Anh tương ứng..."
+                  autocomplete="off"
+                  class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                />
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="checkSingleVq(${idx})" class="px-3.5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold text-xs transition">
+                    Kiểm tra
+                  </button>
+                  <button type="button" onclick="toggleVqAnswer(${idx})" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+                    Đáp án
+                  </button>
+                </div>
+              </div>
+
+              <div id="vq-ans-${idx}" class="hidden sm:ml-9 p-3 rounded-xl bg-slate-900 text-white text-xs sm:text-sm space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span>Đáp án chuẩn: <strong class="text-emerald-300 font-extrabold">${escapeHtml(item.term)}</strong></span>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="markVqMastery('${item.id}', 'review')" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 text-[11px] font-bold">↺ Cần ôn lại</button>
+                    <button type="button" onclick="markVqMastery('${item.id}', 'mastered')" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 text-[11px] font-bold">✓ Đã thuộc</button>
+                  </div>
+                </div>
+                ${item.example ? `<p class="text-indigo-200 italic text-xs">Ví dụ: "${escapeHtml(item.example)}"</p>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="gradeAllVq()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+              ✓ Nộp bài &amp; Chấm tất cả
+            </button>
+            <button type="button" onclick="revealAllVq()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+              👁 Hiện toàn bộ đáp án
+            </button>
+            <button type="button" onclick="startVocabQuiz()" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold text-sm transition">
+              🔄 Đổi bộ câu hỏi khác
+            </button>
+          </div>
+          <div id="vq-bottom-summary" class="text-sm font-extrabold text-slate-700"></div>
+        </div>
+      `;
+    }
+
+    function isVqAnswerCorrect(userRaw, targetTerm) {
+      const u = normalizeText(userRaw);
+      if (!u) return false;
+      // Support slash alternatives in term like "vulnerable groups / vulnerable citizens" or "public investment / public provision"
+      const variants = targetTerm.split('/').map(v => normalizeText(v)).filter(Boolean);
+      if (variants.some(v => v === u)) return true;
+      return normalizeText(targetTerm) === u;
+    }
+
+    function checkSingleVq(idx) {
+      const item = vqQuestions[idx];
+      if (!item) return false;
+      const input = document.getElementById(`vq-in-${idx}`);
+      const card = document.getElementById(`vq-card-${idx}`);
+      const status = document.getElementById(`vq-status-${idx}`);
+      const ansBox = document.getElementById(`vq-ans-${idx}`);
+
+      const ok = isVqAnswerCorrect(input.value, item.term);
+      card.classList.remove('border-slate-200', 'border-emerald-400', 'bg-emerald-50/30', 'border-rose-400', 'bg-rose-50/30');
+      input.classList.remove('border-slate-300', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+
+      if (ok) {
+        card.classList.add('border-emerald-400', 'bg-emerald-50/30');
+        input.classList.add('border-emerald-500', 'bg-emerald-50');
+        status.textContent = '✓ Chính xác';
+        status.className = 'text-xs font-extrabold text-emerald-600 self-start sm:self-center';
+        ansBox.classList.remove('hidden');
+      } else {
+        card.classList.add('border-rose-400', 'bg-rose-50/30');
+        input.classList.add('border-rose-500', 'bg-rose-50');
+        status.textContent = '✕ Chưa đúng';
+        status.className = 'text-xs font-extrabold text-rose-600 self-start sm:self-center';
+        ansBox.classList.remove('hidden');
+      }
+      updateVqLiveScore();
+      return ok;
+    }
+
+    function toggleVqAnswer(idx) {
+      const el = document.getElementById(`vq-ans-${idx}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function updateVqLiveScore() {
+      let correct = 0;
+      vqQuestions.forEach((item, idx) => {
+        const input = document.getElementById(`vq-in-${idx}`);
+        if (input && isVqAnswerCorrect(input.value, item.term)) correct++;
+      });
+      const pct = vqQuestions.length ? Math.round((correct / vqQuestions.length) * 100) : 0;
+      const badge = document.getElementById('vq-score-badge');
+      if (badge) badge.textContent = `Kết quả: ${correct} / ${vqQuestions.length} (${pct}%)`;
+      return { correct, total: vqQuestions.length, pct };
+    }
+
+    function gradeAllVq() {
+      vqQuestions.forEach((_, idx) => checkSingleVq(idx));
+      const { correct, total, pct } = updateVqLiveScore();
+      const summary = document.getElementById('vq-bottom-summary');
+      if (summary) {
+        summary.textContent = `Bạn trả lời đúng ${correct}/${total} câu (${pct}%).`;
+        summary.className = pct >= 80
+          ? 'text-sm font-extrabold text-emerald-600'
+          : 'text-sm font-extrabold text-indigo-700';
+      }
+      showToast(`Hoàn thành bài kiểm tra: ${correct}/${total} câu đúng (${pct}%)!`);
+    }
+
+    function revealAllVq() {
+      vqQuestions.forEach((_, idx) => {
+        const el = document.getElementById(`vq-ans-${idx}`);
+        if (el) el.classList.remove('hidden');
+      });
+    }
+
+    function markVqMastery(collocId, status) {
+      appData.mastery[collocId] = status;
+      saveAppData();
+      rebuildFlashcardDeck();
+      showToast(status === 'mastered' ? 'Đã đánh dấu: Đã thuộc ✓' : 'Đã đánh dấu: Cần ôn lại ↺', 'info');
+    }
+
+    function setFlashcardFilter(filter) {
+      fcFilter = filter;
+      const btnAll = document.getElementById('fc-filter-all');
+      const btnUnm = document.getElementById('fc-filter-unmastered');
+      if (filter === 'all') {
+        btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white transition';
+        btnUnm.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition';
+      } else {
+        btnUnm.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white transition';
+        btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition';
+      }
+      rebuildFlashcardDeck();
+    }
+
+    function setFlashcardTopic(topic) {
+      fcTopic = topic;
+      rebuildFlashcardDeck();
+    }
+
+    function rebuildFlashcardDeck() {
+      let all = getActiveCollocations();
+      if (fcTopic) {
+        all = all.filter(c => getCanonicalTopicsForItem(c).includes(fcTopic));
+      }
+      fcDeck = fcFilter === 'unmastered'
+        ? all.filter(c => appData.mastery[c.id] !== 'mastered')
+        : [...all];
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function setFlashcardLang(lang) {
+      fcLang = lang;
+      fcFlipped = false;
+      const btnEn = document.getElementById('fc-lang-en');
+      const btnVi = document.getElementById('fc-lang-vi');
+      if (lang === 'en') {
+        btnEn.className = 'px-2.5 py-1 rounded-md text-xs font-extrabold bg-indigo-600 text-white transition';
+        btnVi.className = 'px-2.5 py-1 rounded-md text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
+      } else {
+        btnVi.className = 'px-2.5 py-1 rounded-md text-xs font-extrabold bg-emerald-600 text-white transition';
+        btnEn.className = 'px-2.5 py-1 rounded-md text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
+      }
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const emptyEl = document.getElementById('fc-empty-state');
+      const stageEl = document.getElementById('fc-stage');
+      if (!fcDeck.length) {
+        emptyEl.classList.remove('hidden');
+        stageEl.classList.add('hidden');
+        document.getElementById('fc-counter').textContent = '0 / 0';
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      stageEl.classList.remove('hidden');
+
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      const item = fcDeck[fcIndex];
+      document.getElementById('flashcard-inner').classList.toggle('rotate-y-180', fcFlipped);
+      document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+
+      const frontBadge = document.getElementById('fc-front-badge');
+      const backBadge = document.getElementById('fc-back-badge');
+      const backPrimaryLabel = document.getElementById('fc-back-primary-label');
+      const frontText = document.getElementById('fc-front-text');
+      const backPrimary = document.getElementById('fc-back-meaning');
+      const backRef = document.getElementById('fc-back-eng-ref');
+
+      if (fcLang === 'en') {
+        frontBadge.textContent = '🇬🇧 Collocation / Cấu trúc';
+        frontBadge.className = 'text-xs font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full';
+        frontText.textContent = item.term;
+        frontText.className = 'text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug';
+
+        backBadge.textContent = '🇻🇳 Nghĩa & Ví dụ';
+        backPrimaryLabel.textContent = 'Nghĩa tiếng Việt';
+        backPrimary.textContent = item.meaning;
+        backPrimary.className = 'text-lg sm:text-xl font-bold text-white leading-relaxed';
+        backRef.textContent = item.term;
+      } else {
+        frontBadge.textContent = '🇻🇳 Nghĩa tiếng Việt';
+        frontBadge.className = 'text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full';
+        frontText.textContent = item.meaning;
+        frontText.className = 'text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug';
+
+        backBadge.textContent = '🇬🇧 Collocation & Ví dụ';
+        backPrimaryLabel.textContent = 'Collocation / Cấu trúc tiếng Anh';
+        backPrimary.textContent = item.term;
+        backPrimary.className = 'text-xl sm:text-2xl font-extrabold text-emerald-300 leading-snug';
+        backRef.textContent = item.meaning;
+      }
+
+      document.getElementById('fc-back-example').textContent = item.example ? `"${item.example}"` : '(Chưa có câu ví dụ — bạn có thể bổ sung trong tab Quản lý)';
+
+      const topicsWrap = document.getElementById('fc-front-topics');
+      const topicsArr = getCanonicalTopicsForItem(item);
+      if (topicsArr.length === CANONICAL_TOPICS.length) {
+        topicsWrap.innerHTML = `<span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold">Tất cả 10 chủ đề IELTS</span>`;
+      } else {
+        topicsWrap.innerHTML = topicsArr.map(t =>
+          `<span class="px-2.5 py-0.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-600 text-xs font-bold">${escapeHtml(t)}</span>`
+        ).join('');
+      }
+
+      const badge = document.getElementById('fc-status-badge');
+      const st = appData.mastery[item.id];
+      if (st === 'mastered') {
+        badge.textContent = '✓ Đã thuộc';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
+      } else if (st === 'review') {
+        badge.textContent = '↺ Cần ôn lại';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+      } else {
+        badge.className = 'hidden';
+      }
+    }
+
+    function flipCard() {
+      if (!fcDeck.length) return;
+      fcFlipped = !fcFlipped;
+      document.getElementById('flashcard-inner').classList.toggle('rotate-y-180', fcFlipped);
+    }
+
+    function nextCard() {
+      if (!fcDeck.length) return;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      if (!fcDeck.length) return;
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function shuffleCards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+      showToast('Đã trộn ngẫu nhiên bộ thẻ!', 'info');
+    }
+
+    function markCard(status) {
+      if (!fcDeck.length) return;
+      const item = fcDeck[fcIndex];
+      appData.mastery[item.id] = status;
+      saveAppData();
+      if (fcFilter === 'unmastered' && status === 'mastered') {
+        fcDeck.splice(fcIndex, 1);
+        fcFlipped = false;
+        renderFlashcard();
+      } else {
+        renderFlashcard();
+        setTimeout(() => nextCard(), 220);
+      }
+    }
+
+    // Keyboard shortcuts for Flashcards
+    document.addEventListener('keydown', (e) => {
+      if (currentTab !== 'tab1') return;
+      if (document.getElementById('view-flashcard').classList.contains('hidden')) return;
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        nextCard();
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        prevCard();
+      }
+    });
+
+    function toggleCollocTopicPill(topic) {
+      const input = document.getElementById('colloc-topics');
+      const current = input.value.split(',').map(s => s.trim()).filter(Boolean);
+      const idx = current.indexOf(topic);
+      if (idx >= 0) {
+        current.splice(idx, 1);
+      } else {
+        current.push(topic);
+      }
+      input.value = current.join(', ');
+    }
+
+    function populateTopicFilter() {
+      const activeList = getActiveCollocations();
+      const counts = {};
+      CANONICAL_TOPICS.forEach(t => counts[t] = 0);
+      activeList.forEach(c => {
+        getCanonicalTopicsForItem(c).forEach(t => {
+          if (counts[t] !== undefined) counts[t]++;
+        });
+      });
+
+      // 1. Lookup Table topic filter
+      const selTable = document.getElementById('table-topic-filter');
+      if (selTable) {
+        const prev = selTable.value;
+        selTable.innerHTML = `<option value="">Tất cả 10 chủ đề IELTS</option>` +
+          CANONICAL_TOPICS.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)} (${counts[t]})</option>`).join('');
+        if (CANONICAL_TOPICS.includes(prev)) selTable.value = prev;
+      }
+
+      // 2. Flashcard topic filter
+      const selFc = document.getElementById('fc-topic-filter');
+      if (selFc) {
+        const prevFc = selFc.value;
+        selFc.innerHTML = `<option value="">🏷️ Chủ đề: Tất cả (${activeList.length})</option>` +
+          CANONICAL_TOPICS.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)} (${counts[t]})</option>`).join('');
+        if (CANONICAL_TOPICS.includes(prevFc)) {
+          selFc.value = prevFc;
+          fcTopic = prevFc;
+        } else {
+          fcTopic = '';
+        }
+      }
+
+      // 3. Quiz topic filter
+      const selVq = document.getElementById('vq-topic-filter');
+      if (selVq) {
+        const prevVq = selVq.value;
+        selVq.innerHTML = `<option value="">Chủ đề: Tất cả (${activeList.length})</option>` +
+          CANONICAL_TOPICS.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)} (${counts[t]})</option>`).join('');
+        if (CANONICAL_TOPICS.includes(prevVq)) selVq.value = prevVq;
+      }
+
+      // 4. Manager quick-select pills
+      const pillsWrap = document.getElementById('colloc-topic-pills');
+      if (pillsWrap) {
+        pillsWrap.innerHTML = CANONICAL_TOPICS.map(t =>
+          `<button type="button" onclick="toggleCollocTopicPill('${t.replace(/'/g, "\'")}')" class="px-2 py-0.5 rounded-md bg-white border border-slate-200 hover:bg-indigo-50 hover:border-indigo-300 text-[11px] font-bold text-slate-600 transition">+ ${escapeHtml(t)}</button>`
+        ).join('');
+      }
+    }
+
+    function toggleTableStatus(id) {
+      appData.mastery[id] = appData.mastery[id] === 'mastered' ? 'review' : 'mastered';
+      saveAppData();
+      renderVocabTable();
+    }
+
+    function renderVocabTable() {
+      const q = (document.getElementById('table-search').value || '').toLowerCase().trim();
+      const topic = (document.getElementById('table-topic-filter').value || '').toLowerCase();
+      const masteryF = document.getElementById('table-mastery-filter').value;
+      const tbody = document.getElementById('vocab-table-body');
+
+      const rawTopicVal = document.getElementById('table-topic-filter').value || '';
+      const list = getActiveCollocations().filter(c => {
+        const matchQ = !q || c.term.toLowerCase().includes(q) || c.meaning.toLowerCase().includes(q) || (c.example || '').toLowerCase().includes(q);
+        const matchT = !rawTopicVal || getCanonicalTopicsForItem(c).includes(rawTopicVal);
+        const st = appData.mastery[c.id] || 'new';
+        const matchM = !masteryF || st === masteryF;
+        return matchQ && matchT && matchM;
+      });
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 font-semibold">Không có collocation nào phù hợp.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((c, idx) => {
+        const st = appData.mastery[c.id];
+        const btnClass = st === 'mastered'
+          ? 'bg-emerald-100 text-emerald-700 border-emerald-200'
+          : st === 'review'
+            ? 'bg-amber-100 text-amber-800 border-amber-200'
+            : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+        const btnText = st === 'mastered' ? '✓ Đã thuộc' : st === 'review' ? '↺ Cần ôn' : 'Đánh dấu';
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-3 text-center font-bold text-slate-400">${idx + 1}</td>
+            <td class="py-3 px-4">
+              <div class="font-extrabold text-indigo-900">${escapeHtml(c.term)}</div>
+              ${c.example ? `<div class="text-xs text-slate-500 italic mt-0.5">${escapeHtml(c.example)}</div>` : ''}
+            </td>
+            <td class="py-3 px-4 text-slate-700 font-medium">${escapeHtml(c.meaning)}</td>
+            <td class="py-3 px-4 text-xs text-slate-600">${(() => {
+              const cts = getCanonicalTopicsForItem(c);
+              return cts.length === CANONICAL_TOPICS.length ? 'Tất cả 10 chủ đề' : escapeHtml(cts.join(', ') || '—');
+            })()}</td>
+            <td class="py-3 px-3 text-center">
+              <button onclick="toggleTableStatus('${c.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${btnClass}">${btnText}</button>
+            </td>
+            <td class="py-3 px-3 text-center">
+              <div class="flex items-center justify-center gap-1.5">
+                <button onclick="startEditColloc('${c.lessonId}', '${c.id}')" class="text-xs font-bold text-indigo-600 hover:underline">Sửa</button>
+                <span class="text-slate-300">|</span>
+                <button onclick="confirmDeleteColloc('${c.lessonId}', '${c.id}')" class="text-xs font-bold text-rose-600 hover:underline">Xóa</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==================== TAB 2: BT 1 - ERROR CORRECTION ====================
+    function formatBracketErrors(sentence) {
+      return escapeHtml(sentence).replace(/\[([^\]]+)\]/g, '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 underline decoration-rose-400 decoration-wavy font-bold">$1</span>');
+    }
+
+    function renderEx1() {
+      const lesson = getActiveLessonForExercises();
+      const items = lesson?.exercises?.ex1 || [];
+      const container = document.getElementById('ex1-container');
+      updateEx1Score(items.length);
+
+      if (!items.length) {
+        container.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center space-y-3">
+          <p class="text-slate-500 font-bold">Bài học "${escapeHtml(lesson?.title || '')}" chưa có câu hỏi BT 1.</p>
+          <button onclick="switchTab('tab6')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 transition">+ Thêm câu hỏi BT 1 ngay</button>
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = items.map((item, idx) => `
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-3.5">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <p class="text-base text-slate-800 leading-relaxed font-medium">${formatBracketErrors(item.sentence)}</p>
+          </div>
+          <div class="sm:pl-10 space-y-2.5">
+            <input type="text" id="ex1-in-${item.id}" placeholder="Gõ cụm từ học thuật đã sửa..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" />
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="checkEx1Item('${item.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm transition">Kiểm tra</button>
+              <button onclick="document.getElementById('ex1-ans-${item.id}').classList.toggle('hidden')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">Xem đáp án</button>
+              <span id="ex1-fb-${item.id}" class="text-sm font-bold"></span>
+            </div>
+            <div id="ex1-ans-${item.id}" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm space-y-1">
+              <p class="font-extrabold text-emerald-900">Đáp án chuẩn: <span class="underline">${escapeHtml(item.displayAnswer)}</span></p>
+              ${item.explanation ? `<p class="text-emerald-800 text-xs font-semibold">💡 ${escapeHtml(item.explanation)}</p>` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkEx1Item(id) {
+      const lesson = getActiveLessonForExercises();
+      const item = (lesson?.exercises?.ex1 || []).find(x => x.id === id);
+      if (!item) return;
+      const el = document.getElementById(`ex1-in-${id}`);
+      const val = normalizeText(el.value);
+      let ok = false;
+      if (item.multiRequired && item.multiRequired.length) {
+        ok = item.multiRequired.every(req => val.includes(normalizeText(req)));
+      } else if (item.answers && item.answers.length) {
+        ok = item.answers.some(a => normalizeText(a) === val || val.includes(normalizeText(a)));
+      }
+      el.classList.remove('border-slate-300', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+      const fb = document.getElementById(`ex1-fb-${id}`);
+      if (ok) {
+        el.classList.add('border-emerald-500', 'bg-emerald-50');
+        fb.textContent = '✓ Chính xác!';
+        fb.className = 'text-sm font-extrabold text-emerald-600';
+        ex1CorrectMap[id] = true;
+      } else {
+        el.classList.add('border-rose-500', 'bg-rose-50');
+        fb.textContent = '✕ Chưa chính xác, hãy thử lại hoặc xem đáp án.';
+        fb.className = 'text-sm font-bold text-rose-600';
+        ex1CorrectMap[id] = false;
+      }
+      updateEx1Score((lesson?.exercises?.ex1 || []).length);
+    }
+
+    function updateEx1Score(total) {
+      const correct = Object.values(ex1CorrectMap).filter(Boolean).length;
+      document.getElementById('ex1-score').textContent = `Đúng: ${correct}/${total}`;
+    }
+
+    function resetEx1() {
+      ex1CorrectMap = {};
+      renderEx1();
+    }
+
+    // ==================== TAB 3: BT 2 - LEXICAL UPGRADE ====================
+    function renderEx2() {
+      const lesson = getActiveLessonForExercises();
+      const items = lesson?.exercises?.ex2 || [];
+      const container = document.getElementById('ex2-container');
+      updateEx2Score(items.length);
+
+      if (!items.length) {
+        container.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center space-y-3">
+          <p class="text-slate-500 font-bold">Bài học "${escapeHtml(lesson?.title || '')}" chưa có câu hỏi BT 2.</p>
+          <button onclick="switchTab('tab6')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 transition">+ Thêm câu hỏi BT 2 ngay</button>
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = items.map((item, idx) => `
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <p class="text-base text-slate-800 leading-relaxed font-medium">${item.promptHtml}</p>
+          </div>
+          <div class="sm:pl-10 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-slate-500">Từ khóa mục tiêu:</span>
+              ${item.keywords.map((k, kIdx) => `<span id="ex2-pill-${item.id}-${kIdx}" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-500 border border-slate-200 transition-all">○ ${escapeHtml(k)}</span>`).join('')}
+            </div>
+            <textarea id="ex2-ta-${item.id}" oninput="detectEx2('${item.id}')" rows="3" placeholder="Viết lại câu nâng cấp Band 8.0+ tại đây..." class="w-full p-3.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <div class="flex items-center justify-between">
+              <button onclick="document.getElementById('ex2-sample-${item.id}').classList.toggle('hidden')" class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs sm:text-sm transition">
+                👁 Xem gợi ý Band 8.0
+              </button>
+              <span id="ex2-st-${item.id}" class="text-xs font-bold text-slate-400">0/${item.keywords.length} từ khóa</span>
+            </div>
+            <div id="ex2-sample-${item.id}" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-1">Gợi ý Band 8.0+</p>
+              <p class="text-emerald-950 font-semibold leading-relaxed">${escapeHtml(item.sample)}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function detectEx2(id) {
+      const lesson = getActiveLessonForExercises();
+      const item = (lesson?.exercises?.ex2 || []).find(x => x.id === id);
+      if (!item) return;
+      const val = document.getElementById(`ex2-ta-${id}`).value.toLowerCase();
+      let matched = 0;
+      item.keywords.forEach((k, idx) => {
+        const pill = document.getElementById(`ex2-pill-${id}-${idx}`);
+        if (val.includes(k.toLowerCase())) {
+          matched++;
+          pill.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 transition-all';
+          pill.textContent = `✓ ${k}`;
+        } else {
+          pill.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-500 border border-slate-200 transition-all';
+          pill.textContent = `○ ${k}`;
+        }
+      });
+      const st = document.getElementById(`ex2-st-${id}`);
+      st.textContent = `${matched}/${item.keywords.length} từ khóa`;
+      st.className = matched === item.keywords.length ? 'text-xs font-extrabold text-emerald-600' : 'text-xs font-bold text-slate-500';
+      ex2DoneMap[id] = (matched === item.keywords.length);
+      updateEx2Score((lesson?.exercises?.ex2 || []).length);
+    }
+
+    function updateEx2Score(total) {
+      const done = Object.values(ex2DoneMap).filter(Boolean).length;
+      document.getElementById('ex2-score').textContent = `Hoàn thành: ${done}/${total}`;
+    }
+
+    // ==================== TAB 4: BT 3 - OPEN CLOZE / AUTO ACTIVE RECALL ====================
+    function makeFirstLetterHint(phrase) {
+      return phrase.split(' ').map(w => w ? w[0] + '...' : '').join(' ');
+    }
+
+    function renderEx3() {
+      const lesson = getActiveLessonForExercises();
+      const container = document.getElementById('ex3-container');
+      const customCloze = lesson?.exercises?.ex3;
+
+      if (customCloze && customCloze.length > 0) {
+        // Custom Open Cloze (Bài 1)
+        const blanks = customCloze.filter(s => s.id);
+        document.getElementById('ex3-title').textContent = 'BT 3: Điền khuyết đoạn văn không Word Bank (Active Recall)';
+        document.getElementById('ex3-subtitle').textContent = `Điền chính xác 1–2 từ vào ${blanks.length} chỗ trống dựa trên gợi ý chữ cái đầu.`;
+        document.getElementById('ex3-score').textContent = `Điểm: 0/${blanks.length}`;
+
+        const paraHtml = customCloze.map(seg => {
+          if (seg.text) return escapeHtml(seg.text);
+          return `<span class="inline-flex items-center gap-1 mx-0.5 align-baseline"><span class="text-xs font-extrabold text-indigo-600">(${seg.id})</span><input type="text" id="ex3-in-${seg.id}" placeholder="${escapeHtml(seg.hint)}" class="${seg.width || 'w-36'} px-2 py-0.5 rounded-lg border-2 border-slate-300 bg-slate-50 text-sm font-bold text-slate-900 focus:outline-none focus:border-indigo-500 focus:bg-white transition" /></span>`;
+        }).join('');
+
+        const ansGrid = blanks.map(b =>
+          `<div class="px-2.5 py-1.5 bg-white rounded-lg border border-slate-200"><span class="text-indigo-600 font-extrabold">${b.id}.</span> ${escapeHtml(b.answers[0])}</div>`
+        ).join('');
+
+        container.innerHTML = `
+          <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+            <div class="text-base sm:text-lg leading-[2.4] text-slate-800 font-medium">${paraHtml}</div>
+            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-200">
+              <button onclick="checkEx3Custom()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">✓ Chấm điểm</button>
+              <button onclick="document.getElementById('ex3-ans-box').classList.toggle('hidden')" class="px-5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-sm transition">👁 Hiện đáp án</button>
+              <button onclick="renderEx3()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">↺ Làm lại</button>
+            </div>
+            <div id="ex3-ans-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <h3 class="text-sm font-extrabold text-slate-800 mb-2">Đáp án chuẩn:</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs font-semibold text-slate-700">${ansGrid}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        // Auto-Generated Active Recall Quiz from lesson's collocations
+        const collocs = lesson?.collocations || [];
+        document.getElementById('ex3-title').textContent = `BT 3: Tự động luyện Active Recall — ${lesson?.title || ''}`;
+        document.getElementById('ex3-subtitle').textContent = 'Bài học này chưa có đoạn văn điền khuyết riêng, hệ thống tự động tạo bài gõ lại Collocation tiếng Anh từ nghĩa tiếng Việt + gợi ý chữ cái đầu.';
+        document.getElementById('ex3-score').textContent = `Điểm: 0/${collocs.length}`;
+
+        if (!collocs.length) {
+          container.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center space-y-3">
+            <p class="text-slate-500 font-bold">Hãy thêm ít nhất 1 collocation vào bài học này để hệ thống tự động tạo bài luyện Active Recall.</p>
+            <button onclick="switchTab('tab6')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 transition">+ Thêm Collocation ngay</button>
+          </div>`;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+            <div class="space-y-3">
+              ${collocs.map((c, idx) => `
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-3">
+                  <div class="flex-1">
+                    <div class="text-sm font-bold text-slate-800"><span class="text-indigo-600 font-extrabold">${idx + 1}.</span> ${escapeHtml(c.meaning)}</div>
+                    <div class="text-xs text-slate-500 font-semibold mt-0.5">Gợi ý: <code class="text-indigo-700 font-bold">${escapeHtml(makeFirstLetterHint(c.term))}</code></div>
+                  </div>
+                  <div class="sm:w-72">
+                    <input type="text" id="ex3-auto-${c.id}" placeholder="Gõ cụm tiếng Anh..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <div id="ex3-auto-ans-${c.id}" class="hidden text-xs font-extrabold text-emerald-700 mt-1">→ ${escapeHtml(c.term)}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-slate-200">
+              <button onclick="checkEx3Auto()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">✓ Chấm điểm</button>
+              <button onclick="revealEx3Auto()" class="px-5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-sm transition">👁 Hiện đáp án</button>
+              <button onclick="renderEx3()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">↺ Làm lại</button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function checkEx3Custom() {
+      const lesson = getActiveLessonForExercises();
+      const blanks = (lesson?.exercises?.ex3 || []).filter(s => s.id);
+      let score = 0;
+      blanks.forEach(s => {
+        const el = document.getElementById(`ex3-in-${s.id}`);
+        const val = normalizeText(el.value);
+        const ok = s.answers.some(a => normalizeText(a) === val);
+        el.classList.remove('border-slate-300', 'bg-slate-50', 'border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-rose-500', 'bg-rose-50', 'text-rose-900');
+        if (ok) {
+          score++;
+          el.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        } else {
+          el.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+        }
+      });
+      document.getElementById('ex3-score').textContent = `Điểm: ${score}/${blanks.length}`;
+    }
+
+    function checkEx3Auto() {
+      const lesson = getActiveLessonForExercises();
+      const collocs = lesson?.collocations || [];
+      let score = 0;
+      collocs.forEach(c => {
+        const el = document.getElementById(`ex3-auto-${c.id}`);
+        const val = normalizeText(el.value);
+        const ok = val === normalizeText(c.term);
+        el.classList.remove('border-slate-300', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+        if (ok) {
+          score++;
+          el.classList.add('border-emerald-500', 'bg-emerald-50');
+        } else {
+          el.classList.add('border-rose-500', 'bg-rose-50');
+        }
+      });
+      document.getElementById('ex3-score').textContent = `Điểm: ${score}/${collocs.length}`;
+    }
+
+    function revealEx3Auto() {
+      const lesson = getActiveLessonForExercises();
+      (lesson?.collocations || []).forEach(c => {
+        const el = document.getElementById(`ex3-auto-ans-${c.id}`);
+        if (el) el.classList.toggle('hidden');
+      });
+    }
+
+    // ==================== TAB 5: BT 4 - GUIDED PRODUCTION ====================
+    function renderEx4() {
+      const lesson = getActiveLessonForExercises();
+      const items = lesson?.exercises?.ex4 || [];
+      const container = document.getElementById('ex4-container');
+      updateEx4Score(items.length);
+
+      if (!items.length) {
+        container.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center space-y-3">
+          <p class="text-slate-500 font-bold">Bài học "${escapeHtml(lesson?.title || '')}" chưa có câu hỏi BT 4.</p>
+          <button onclick="switchTab('tab6')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 transition">+ Thêm câu hỏi BT 4 ngay</button>
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = items.map((item, idx) => `
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-extrabold">${escapeHtml(item.badge || 'Guided Production')}</span>
+            <span id="ex4-wc-${item.id}" class="text-xs font-bold text-slate-400">0 từ</span>
+          </div>
+          <p class="text-base font-bold text-slate-800 leading-relaxed">${idx + 1}. ${escapeHtml(item.vi)}</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-500">Yêu cầu cần có:</span>
+            ${item.chips.map((c, cIdx) => `<span id="ex4-chip-${item.id}-${cIdx}" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200 transition-all">○ ${escapeHtml(c)}</span>`).join('')}
+          </div>
+          <textarea id="ex4-ta-${item.id}" oninput="detectEx4('${item.id}')" rows="3" placeholder="Viết câu tiếng Anh hoàn chỉnh tại đây..." class="w-full p-3.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <div class="flex items-center justify-between">
+            <button onclick="document.getElementById('ex4-sample-${item.id}').classList.toggle('hidden')" class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs sm:text-sm transition">
+              👁 Xem đáp án gợi ý
+            </button>
+            <span id="ex4-st-${item.id}" class="text-xs font-bold text-slate-400">0/${item.chips.length} yêu cầu</span>
+          </div>
+          <div id="ex4-sample-${item.id}" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-1">Đáp án gợi ý (Band 8.0+)</p>
+            <p class="text-emerald-950 font-semibold leading-relaxed">${escapeHtml(item.sample)}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function detectEx4(id) {
+      const lesson = getActiveLessonForExercises();
+      const item = (lesson?.exercises?.ex4 || []).find(x => x.id === id);
+      if (!item) return;
+      const raw = document.getElementById(`ex4-ta-${id}`).value;
+      const val = raw.toLowerCase();
+      const words = raw.trim() ? raw.trim().split(/\s+/).length : 0;
+      document.getElementById(`ex4-wc-${id}`).textContent = `${words} từ`;
+
+      let matched = 0;
+      item.chips.forEach((c, idx) => {
+        const chip = document.getElementById(`ex4-chip-${id}-${idx}`);
+        if (val.includes(c.toLowerCase())) {
+          matched++;
+          chip.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 transition-all';
+          chip.textContent = `✓ ${c}`;
+        } else {
+          chip.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200 transition-all';
+          chip.textContent = `○ ${c}`;
+        }
+      });
+      const st = document.getElementById(`ex4-st-${id}`);
+      st.textContent = `${matched}/${item.chips.length} yêu cầu`;
+      st.className = matched === item.chips.length ? 'text-xs font-extrabold text-emerald-600' : 'text-xs font-bold text-slate-500';
+      ex4DoneMap[id] = (matched === item.chips.length);
+      updateEx4Score((lesson?.exercises?.ex4 || []).length);
+    }
+
+    function updateEx4Score(total) {
+      const done = Object.values(ex4DoneMap).filter(Boolean).length;
+      document.getElementById('ex4-score').textContent = `Hoàn thành: ${done}/${total}`;
+    }
+
+    // ==================== TAB 6: CONTENT MANAGER ====================
+    function renderManagerLists() {
+      // 1. Lessons list
+      const lList = document.getElementById('mgr-lessons-list');
+      lList.innerHTML = appData.lessons.map(l => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${l.id === currentLessonId ? 'border-indigo-400 bg-indigo-50/50' : 'border-slate-200 bg-white'}">
+          <div class="min-w-0">
+            <div class="font-extrabold text-sm text-slate-900 truncate">${escapeHtml(l.title)}</div>
+            <div class="text-xs text-slate-500 font-semibold">${l.collocations.length} collocations • ${(l.exercises?.ex1?.length || 0) + (l.exercises?.ex2?.length || 0) + (l.exercises?.ex4?.length || 0)} bài tập</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="onLessonChange('${l.id}'); showToast('Đã chuyển sang ${escapeHtml(l.title)}', 'info')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Chọn</button>
+            ${appData.lessons.length > 1
+              ? `<button onclick="confirmDeleteLesson('${l.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">Xóa</button>`
+              : `<span class="text-[11px] text-slate-400 font-semibold px-2">Mặc định</span>`}
+          </div>
+        </div>
+      `).join('');
+
+      // 2. Compact collocations list for currently selected lesson
+      const targetLesson = getActiveLessonForExercises();
+      const cList = targetLesson ? targetLesson.collocations : [];
+      document.getElementById('mgr-colloc-count').textContent = `${cList.length} (${targetLesson?.title || ''})`;
+      const cWrap = document.getElementById('mgr-colloc-list');
+      if (!cList.length) {
+        cWrap.innerHTML = `<div class="p-4 text-center text-xs font-semibold text-slate-400">Chưa có collocation nào trong bài này.</div>`;
+      } else {
+        cWrap.innerHTML = cList.map((c, idx) => `
+          <div class="p-3 flex items-center justify-between gap-3 hover:bg-slate-50">
+            <div class="min-w-0">
+              <div class="text-sm font-extrabold text-indigo-900 truncate">${idx + 1}. ${escapeHtml(c.term)}</div>
+              <div class="text-xs text-slate-600 truncate">${escapeHtml(c.meaning)}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="startEditColloc('${targetLesson.id}', '${c.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">Sửa</button>
+              <button onclick="confirmDeleteColloc('${targetLesson.id}', '${c.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">Xóa</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function handleAddLesson(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-lesson-title').value.trim();
+      const prompt = document.getElementById('new-lesson-prompt').value.trim();
+      if (!title) return;
+      const newLesson = {
+        id: genId('lesson'),
+        title,
+        prompt,
+        collocations: [],
+        exercises: { ex1: [], ex2: [], ex3: [], ex4: [] }
+      };
+      appData.lessons.push(newLesson);
+      currentLessonId = newLesson.id;
+      saveAppData();
+      populateLessonSelectors();
+      refreshAllViews();
+      document.getElementById('new-lesson-title').value = '';
+      document.getElementById('new-lesson-prompt').value = '';
+      showToast(`Đã tạo "${title}" thành công!`);
+    }
+
+    function confirmDeleteLesson(lessonId) {
+      if (appData.lessons.length <= 1) return;
+      const lesson = appData.lessons.find(l => l.id === lessonId);
+      showModal({
+        title: 'Xóa bài học?',
+        message: `Bạn có chắc muốn xóa "${lesson?.title}" cùng toàn bộ collocations và bài tập bên trong? Hành động này không thể hoàn tác.`,
+        buttons: [
+          { label: 'Hủy' },
+          {
+            label: 'Xóa bài học',
+            className: 'px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white transition',
+            onClick: () => {
+              appData.lessons = appData.lessons.filter(l => l.id !== lessonId);
+              if (currentLessonId === lessonId) currentLessonId = appData.lessons[0].id;
+              saveAppData();
+              populateLessonSelectors();
+              refreshAllViews();
+              showToast('Đã xóa bài học.', 'info');
+            }
+          }
+        ]
+      });
+    }
+
+    function setAddCollocTab(mode) {
+      const btnS = document.getElementById('btn-colloc-single');
+      const btnB = document.getElementById('btn-colloc-bulk');
+      if (mode === 'single') {
+        document.getElementById('form-colloc-single').classList.remove('hidden');
+        document.getElementById('form-colloc-bulk').classList.add('hidden');
+        btnS.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+        btnB.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      } else {
+        document.getElementById('form-colloc-single').classList.add('hidden');
+        document.getElementById('form-colloc-bulk').classList.remove('hidden');
+        btnB.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+        btnS.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      }
+    }
+
+    function handleSaveCollocation(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-colloc-id').value;
+      const lessonId = document.getElementById('colloc-lesson-select').value;
+      const term = document.getElementById('colloc-term').value.trim();
+      const meaning = document.getElementById('colloc-meaning').value.trim();
+      const topics = document.getElementById('colloc-topics').value.trim();
+      const example = document.getElementById('colloc-example').value.trim();
+      if (!term || !meaning) return;
+
+      const lesson = appData.lessons.find(l => l.id === lessonId);
+      if (!lesson) return;
+
+      if (editId) {
+        // Remove from old lesson if moved, or update in place
+        let updated = false;
+        appData.lessons.forEach(l => {
+          const idx = l.collocations.findIndex(c => c.id === editId);
+          if (idx !== -1) {
+            if (l.id === lessonId) {
+              l.collocations[idx] = { id: editId, term, meaning, topics, example };
+              updated = true;
+            } else {
+              l.collocations.splice(idx, 1);
+            }
+          }
+        });
+        if (!updated) lesson.collocations.push({ id: editId, term, meaning, topics, example });
+        cancelEditColloc();
+        showToast('Đã cập nhật Collocation!');
+      } else {
+        lesson.collocations.push({ id: genId('c'), term, meaning, topics, example });
+        document.getElementById('colloc-term').value = '';
+        document.getElementById('colloc-meaning').value = '';
+        document.getElementById('colloc-topics').value = '';
+        document.getElementById('colloc-example').value = '';
+        showToast('Đã lưu Collocation mới!');
+      }
+
+      saveAppData();
+      refreshAllViews();
+    }
+
+    function startEditColloc(lessonId, collocId) {
+      const lesson = appData.lessons.find(l => l.id === lessonId);
+      const item = lesson?.collocations.find(c => c.id === collocId);
+      if (!item) return;
+
+      switchTab('tab6');
+      setAddCollocTab('single');
+      document.getElementById('edit-colloc-id').value = item.id;
+      document.getElementById('colloc-lesson-select').value = lessonId;
+      document.getElementById('colloc-term').value = item.term;
+      document.getElementById('colloc-meaning').value = item.meaning;
+      document.getElementById('colloc-topics').value = item.topics || '';
+      document.getElementById('colloc-example').value = item.example || '';
+      document.getElementById('single-colloc-heading').textContent = '✏️ Đang chỉnh sửa Collocation';
+      document.getElementById('btn-save-colloc').textContent = '💾 Cập nhật Collocation';
+      document.getElementById('btn-cancel-edit').classList.remove('hidden');
+      document.getElementById('form-colloc-single').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function cancelEditColloc() {
+      document.getElementById('edit-colloc-id').value = '';
+      document.getElementById('colloc-term').value = '';
+      document.getElementById('colloc-meaning').value = '';
+      document.getElementById('colloc-topics').value = '';
+      document.getElementById('colloc-example').value = '';
+      document.getElementById('single-colloc-heading').textContent = '+ Thêm Collocation mới';
+      document.getElementById('btn-save-colloc').textContent = '💾 Lưu Collocation';
+      document.getElementById('btn-cancel-edit').classList.add('hidden');
+    }
+
+    function confirmDeleteColloc(lessonId, collocId) {
+      const lesson = appData.lessons.find(l => l.id === lessonId);
+      const item = lesson?.collocations.find(c => c.id === collocId);
+      showModal({
+        title: 'Xóa Collocation?',
+        message: `Xóa cụm từ "${item?.term}" khỏi bài học?`,
+        buttons: [
+          { label: 'Hủy' },
+          {
+            label: 'Xóa',
+            className: 'px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white transition',
+            onClick: () => {
+              lesson.collocations = lesson.collocations.filter(c => c.id !== collocId);
+              delete appData.mastery[collocId];
+              saveAppData();
+              refreshAllViews();
+              showToast('Đã xóa Collocation.', 'info');
+            }
+          }
+        ]
+      });
+    }
+
+    function parseBulkLines(raw) {
+      return raw.split('\n').map(l => l.trim()).filter(Boolean).map(line => {
+        const parts = line.split('|').map(p => p.trim());
+        if (parts.length >= 2 && parts[0] && parts[1]) {
+          return { term: parts[0], meaning: parts[1], topics: parts[2] || '', example: parts[3] || '' };
+        }
+        return null;
+      }).filter(Boolean);
+    }
+
+    function updateBulkPreview() {
+      const items = parseBulkLines(document.getElementById('bulk-textarea').value);
+      document.getElementById('bulk-preview-count').textContent = `Phát hiện: ${items.length} cụm từ hợp lệ`;
+    }
+
+    function handleBulkImport() {
+      const lessonId = document.getElementById('bulk-lesson-select').value;
+      const lesson = appData.lessons.find(l => l.id === lessonId);
+      const items = parseBulkLines(document.getElementById('bulk-textarea').value);
+      if (!lesson || !items.length) {
+        showToast('Chưa có dòng nào đúng định dạng (Cụm từ | Nghĩa).', 'error');
+        return;
+      }
+      items.forEach(it => lesson.collocations.push({ id: genId('c'), ...it }));
+      document.getElementById('bulk-textarea').value = '';
+      updateBulkPreview();
+      saveAppData();
+      refreshAllViews();
+      showToast(`Đã nhập ${items.length} collocations vào "${lesson.title}"!`);
+    }
+
+    // Dynamic Custom Exercise Form
+    function renderExFormFields() {
+      const type = document.getElementById('ex-type-select').value;
+      const wrap = document.getElementById('ex-dynamic-fields');
+      if (type === 'ex1') {
+        wrap.innerHTML = `
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Câu chứa lỗi (đặt cụm sai trong ngoặc vuông <code>[...]</code>) <span class="text-rose-500">*</span></label>
+            <input type="text" id="exf-sentence" required placeholder="VD: Schools should [make critical thinking stronger] among students." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Đáp án chuẩn <span class="text-rose-500">*</span></label>
+              <input type="text" id="exf-answer" required placeholder="VD: foster critical thinking" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Giải thích ngắn</label>
+              <input type="text" id="exf-explain" placeholder="VD: Động từ học thuật đi với critical thinking là foster." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+        `;
+      } else if (type === 'ex2') {
+        wrap.innerHTML = `
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Câu Band 5.5 cần nâng cấp <span class="text-rose-500">*</span></label>
+            <input type="text" id="exf-prompt" required placeholder="VD: Online classes help poor students get better education." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Từ khóa mục tiêu (cách nhau dấu phẩy) <span class="text-rose-500">*</span></label>
+            <input type="text" id="exf-keywords" required placeholder="VD: disadvantaged households, broader educational access" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Câu gợi ý Band 8.0+ <span class="text-rose-500">*</span></label>
+            <input type="text" id="exf-sample" required placeholder="VD: Online learning provides students from disadvantaged households with broader educational access." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        `;
+      } else {
+        wrap.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Nhãn chủ đề / Template</label>
+              <input type="text" id="exf-badge" placeholder="VD: Education — Economic scale" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Các cụm từ yêu cầu (cách nhau dấu phẩy) <span class="text-rose-500">*</span></label>
+              <input type="text" id="exf-chips" required placeholder="VD: forward-thinking strategy, human-capital development" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Đề bài tiếng Việt <span class="text-rose-500">*</span></label>
+            <textarea id="exf-vi" required rows="2" placeholder="Nhập câu tiếng Việt cần dịch..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Đáp án gợi ý tiếng Anh <span class="text-rose-500">*</span></label>
+            <textarea id="exf-sample4" required rows="2" placeholder="Nhập câu mẫu Band 8.0+..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+        `;
+      }
+    }
+
+    function handleAddExercise(e) {
+      e.preventDefault();
+      const lessonId = document.getElementById('ex-lesson-select').value;
+      const type = document.getElementById('ex-type-select').value;
+      const lesson = appData.lessons.find(l => l.id === lessonId);
+      if (!lesson) return;
+      if (!lesson.exercises) lesson.exercises = { ex1: [], ex2: [], ex3: [], ex4: [] };
+
+      if (type === 'ex1') {
+        const sentence = document.getElementById('exf-sentence').value.trim();
+        const ans = document.getElementById('exf-answer').value.trim();
+        const explain = document.getElementById('exf-explain').value.trim();
+        lesson.exercises.ex1.push({ id: genId('e1'), sentence, answers: [ans], displayAnswer: ans, explanation: explain });
+      } else if (type === 'ex2') {
+        const prompt = escapeHtml(document.getElementById('exf-prompt').value.trim());
+        const keywords = document.getElementById('exf-keywords').value.split(',').map(s => s.trim()).filter(Boolean);
+        const sample = document.getElementById('exf-sample').value.trim();
+        lesson.exercises.ex2.push({ id: genId('e2'), promptHtml: prompt, keywords, sample });
+      } else {
+        const badge = document.getElementById('exf-badge').value.trim() || 'Guided Production';
+        const chips = document.getElementById('exf-chips').value.split(',').map(s => s.trim()).filter(Boolean);
+        const vi = document.getElementById('exf-vi').value.trim();
+        const sample = document.getElementById('exf-sample4').value.trim();
+        lesson.exercises.ex4.push({ id: genId('e4'), badge, vi, chips, sample });
+      }
+
+      saveAppData();
+      renderExFormFields();
+      refreshAllViews();
+      showToast('Đã thêm câu hỏi bài tập mới!');
+    }
+
+    // ==================== BACKUP & SYNC (JSON EXPORT / IMPORT / RESET) ====================
+    function exportDataJSON() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ielts_collocations_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất tệp sao lưu .JSON thành công!');
+    }
+
+    function handleImportFileSelect(event) {
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || !Array.isArray(imported.lessons) || !imported.lessons.length) {
+            showToast('Tệp JSON không đúng định dạng dữ liệu của ứng dụng.', 'error');
+            return;
+          }
+          showModal({
+            title: 'Nhập dữ liệu từ tệp JSON',
+            message: `Tìm thấy ${imported.lessons.length} bài học trong tệp. Bạn muốn Gộp thêm vào dữ liệu hiện tại hay Thay thế toàn bộ?`,
+            buttons: [
+              { label: 'Hủy' },
+              {
+                label: 'Gộp thêm (Merge)',
+                className: 'px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition',
+                onClick: () => {
+                  const existingIds = new Set(appData.lessons.map(l => l.id));
+                  imported.lessons.forEach(l => {
+                    if (existingIds.has(l.id)) {
+                      l.id = genId('lesson');
+                      l.title = l.title + ' (Nhập)';
+                    }
+                    appData.lessons.push(l);
+                  });
+                  appData.mastery = { ...appData.mastery, ...(imported.mastery || {}) };
+                  saveAppData();
+                  populateLessonSelectors();
+                  refreshAllViews();
+                  showToast('Đã gộp dữ liệu thành công!');
+                }
+              },
+              {
+                label: 'Thay thế toàn bộ',
+                className: 'px-4 py-2 rounded-xl text-sm font-bold bg-amber-600 hover:bg-amber-700 text-white transition',
+                onClick: () => {
+                  appData = imported;
+                  if (!appData.mastery) appData.mastery = {};
+                  currentLessonId = appData.lessons[0].id;
+                  saveAppData();
+                  populateLessonSelectors();
+                  refreshAllViews();
+                  showToast('Đã thay thế toàn bộ dữ liệu thành công!');
+                }
+              }
+            ]
+          });
+        } catch (err) {
+          showToast('Lỗi đọc tệp JSON. Vui lòng kiểm tra lại tệp.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function requestResetData() {
+      showModal({
+        title: 'Khôi phục dữ liệu mặc định?',
+        message: 'Toàn bộ bài học tự tạo, từ vựng thêm mới và tiến độ học sẽ bị xóa để quay về Bài 1 mặc định. Bạn nên Xuất dữ liệu (.JSON) trước nếu cần sao lưu.',
+        buttons: [
+          { label: 'Hủy' },
+          {
+            label: 'Khôi phục mặc định',
+            className: 'px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white transition',
+            onClick: () => {
+              appData = getDefaultData();
+              currentLessonId = appData.lessons[0].id;
+              saveAppData();
+              populateLessonSelectors();
+              refreshAllViews();
+              showToast('Đã khôi phục dữ liệu mặc định.', 'info');
+            }
+          }
+        ]
+      });
+    }
+
+    // ==================== INITIALIZE ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      populateLessonSelectors();
+      renderExFormFields();
+      switchTab('tab1');
+      refreshAllViews();
+    });
+  </script>
+</body>
+</html>
